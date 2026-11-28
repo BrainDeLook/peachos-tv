@@ -337,7 +337,7 @@ def restore_compat(adb, user, change, *, installed=True):
         raise CompatibilityRestoreError(errors, preserve_native=preserve_native)
 
 
-def configure_compat(adb, user, stock_component, journal, save, progress=lambda text: None):
+def configure_compat(adb, user, stock_component, journal, save, progress=lambda text: None, *, confirm_home=None):
     stock = stock_component.split('/')[0]
     target = BridgeState.parse({'stock_package': stock, 'filter_keys': False})
     status = bridge(adb, user)
@@ -391,6 +391,8 @@ def configure_compat(adb, user, stock_component, journal, save, progress=lambda 
         save()
         if not verification:
             raise RuntimeError('Служба подключена, но автоматическая проверка перехода Home не пройдена. Очистка остановлена.')
+        if confirm_home is not None and not confirm_home(45):
+            raise RuntimeError('Переход по кнопке Home не подтверждён. Очистка остановлена.')
         change.complete = True
         journal['home_compat'] = change.encode(); save()
     except Exception as failure:

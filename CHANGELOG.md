@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.25
+
+### Русский
+
+- «Найти ТВ» показывает Android TV и Google TV в локальной сети, даже если они ещё не объявляют ADB. Установщик подсказывает, когда нужно включить отладку или выполнить сопряжение.
+- Установка приложений, настройка Home и очистка выбираются отдельно. По умолчанию сохраняется штатный главный экран, а очистка выключена.
+- При смене Home мастер просит проверить физическую кнопку пульта. Если проверка не пройдена, мастер восстанавливает прежнее назначение. Очистка из того же плана ждёт подтверждения.
+- На телевизоре появился экран хода установки. Обновлены установщики Windows, macOS и Linux.
+
+### English
+
+- Find TV lists Android TV and Google TV devices on the local network even when they have yet to advertise ADB. The installer tells you when to enable debugging or pair the device.
+- App installation, Home setup and cleanup are separate choices. By default, the original home screen is preserved and cleanup is off.
+- When changing Home, the installer asks you to test the physical remote button. If the check fails, the installer restores the previous Home assignment. Cleanup in the same plan waits for confirmation.
+- The TV now displays installation progress. The Windows, macOS and Linux installers have been updated.
+
 ## 1.5.24
 
 ### Русский

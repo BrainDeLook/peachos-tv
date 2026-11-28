@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from datetime import datetime
 
+from home_watchdog import HomeWatchdog
 from catalog import candidates, protected, matching_profiles, FEATURES
 from home_setup import verify_home, configure_compat, restore_compat, HomeChange, CompatibilityRestoreError, home_roles, bridge
 
@@ -90,6 +91,14 @@ class Device:
     home: str
     protected_packages: set[str] = field(default_factory=set)
 
+    @property
+    def can_switch_home(self):
+        return concrete_home(self.home)
+
+
+def concrete_home(home):
+    return bool(home and not home.startswith('android/') and not home.endswith('FallbackHome'))
+
 
 class Adb:
     def __init__(self, executable, serial='', log=None):
@@ -158,6 +167,11 @@ def pair_wifi(adb, pair_address, connect_address, code, cancelled, progress):
     if not re.search(r'\bSuccessfully paired to\b', result, re.I):
         raise RuntimeError('Сопряжение не подтверждено. Откройте на ТВ новый код и проверьте порт из этого окна.')
     return wait_for_device(adb, f'{host}:{port}', cancelled, progress)
+
+
+def resolve_home(adb, user):
+    return component(adb.shell('cmd', 'package', 'resolve-activity', '--brief', '--user', user,
+                               '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME'))
 
 
 def home_candidates(adb, user):
@@ -239,7 +253,10 @@ def wait_for_device(adb, target, cancelled, progress=lambda text: None, timeout=
         response = adb.run('connect', target, target=False, timeout=15, check=False)
     else:
         response = 'Подключите устройство по USB или укажите IP.'
-    deadline = time.monotonic() + timeout
+    started = time.monotonic()
+    deadline = started + timeout
+    awaiting_auth = 'failed to authenticate' in response.casefold()
+    initial_grace = response.startswith(('connected to ', 'already connected to '))
     while not cancelled.is_set():
         entries = dict(line.split()[:2] for line in adb.run('devices', target=False).splitlines()[1:]
                        if len(line.split()) >= 2 and not line.startswith('*'))
@@ -252,11 +269,11 @@ def wait_for_device(adb, target, cancelled, progress=lambda text: None, timeout=
         if state == 'device':
             adb.serial = target
             return target
-        if network and not state:
+        if network and not state and not (awaiting_auth or initial_grace and time.monotonic() < started + 4):
             raise RuntimeError('Не удалось соединиться с ' + target + '. Проверьте IP, сеть и отладку.\n' + response)
         if time.monotonic() >= deadline:
             raise TimeoutError('Разрешение ADB не получено за две минуты. Проверьте запрос на экране ТВ и повторите подключение.')
-        progress('Подтвердите «Разрешить отладку» на экране телевизора. Ожидаю…' if state == 'unauthorized'
+        progress('Подтвердите «Разрешить отладку» на экране телевизора. Ожидаю…' if state == 'unauthorized' or awaiting_auth
                  else 'Ожидаю устройство. Проверьте отладку и запрос разрешения на экране ТВ…')
         cancelled.wait(0.75)
     raise InterruptedError('Подключение отменено. Изменения на устройстве не выполнялись.')
@@ -294,8 +311,7 @@ def discover(adb, target):
                   packages(adb.shell('pm', 'list', 'packages', '--user', user)),
                   packages(adb.shell('pm', 'list', 'packages', '-d', '--user', user)),
                   packages(adb.shell('pm', 'list', 'packages', '-3', '--user', user)),
-                  component(adb.shell('cmd', 'package', 'resolve-activity', '--brief', '--user', user,
-                                      '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME')),
+                  resolve_home(adb, user),
                   active_services)
 
 
@@ -313,9 +329,20 @@ def save_json(path, value):
     temporary.replace(path)
 
 
+def show_install_progress(adb, user, stage, done=0, total=0, *, start=False):
+    package = PEACH.split('/')[0]
+    command = ('start', '-W', '--user', str(user), '-n', package + '/com.gathin.tvhome.InstallProgressActivity') if start else (
+        'broadcast', '--user', str(user), '-a', 'com.gathin.tvhome.PC_INSTALL_PROGRESS', '-p', package)
+    try:
+        adb.run('shell', 'am', *command, '--ei', 'stage', str(stage), '--ei', 'done', str(done),
+                '--ei', 'total', str(total), timeout=3)
+    except (OSError, subprocess.TimeoutExpired, RuntimeError):
+        pass  # Progress is optional on older APKs and firmware.
+
+
 def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress=lambda text: None,
                xiaomi_home_fallback=False, extra_apks=(), expert=False, update_only=False, airplay_apk=None,
-               allow_home_redirect=False):
+               allow_home_redirect=False, show_tv_progress=False, confirm_home=None):
     # Re-read at the mutation boundary: an IP can now belong to a different TV.
     current = discover(adb, device.serial)
     if current.identity != device.identity:
@@ -341,7 +368,7 @@ def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress
             raise ValueError('Пакет нужен сохраняемой функции: ' + package)
     if set_home and not (apk or extra_apks or PEACH.split('/')[0] in current.installed):
         raise ValueError('Сначала установите PeachOS TV')
-    if set_home and not current.home:
+    if set_home and not current.can_switch_home:
         raise ValueError('Исходный Home не определён. Назначьте лаунчер вручную в настройках Android.')
     if allow_home_redirect and (not set_home or xiaomi_home_fallback):
         raise ValueError('Совместимый Home требует назначения Home и не сочетается с отключением штатного лаунчера.')
@@ -388,40 +415,62 @@ def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress
         installed = packages(adb.shell('pm', 'list', 'packages', '--user', current.user))
         if PEACH.split('/')[0] not in installed:
             raise ValueError('PeachOS TV не установлен для этого пользователя; назначение Home и очистка остановлены.')
+        if confirm_home is not None:
+            progress('Пробный запуск PeachOS…')
+            launched = adb.run('shell', 'am', 'start', '-W', '--user', str(current.user), '-n', PEACH, timeout=12)
+            if not re.search(r'^Status:\s+ok\s*$', launched, re.M):
+                raise RuntimeError('ТВ не подтвердил запуск PeachOS. Штатный Home и приложения сохранены.')
         progress('Назначение PeachOS главным экраном…')
         roles = home_roles(adb, current.user, current.props.get('ro.build.version.sdk', ''))
         journal['home_roles_before'] = roles
         journal['home_target'] = PEACH
         try: journal['home_generation'] = bridge(adb, current.user).install_generation
         except RuntimeError: journal['home_generation'] = None  # older launcher without this optional bridge
+        watchdog = HomeWatchdog(adb, current.user, current.home, target=PEACH)
         journal['home_attempted'] = True
         save_json(path, journal)
+        def restore_original_home(watchdog):
+            adb.run('shell', 'cmd', 'package', 'set-home-activity', '--user', str(current.user), current.home, check=False)
+            if resolve_home(adb, current.user) != component(current.home):
+                raise RuntimeError('ТВ не подтвердил исходный Home. Таймер восстановления остаётся активным. Копия: ' + str(path))
+            watchdog.confirm()
+
+        def check_remote_home(watchdog):
+            if confirm_home is not None:
+                seconds = min(45, int(watchdog.remaining_seconds()) - 12)
+                if seconds < 5 or not confirm_home(seconds):
+                    raise RuntimeError('Переход по кнопке Home не подтверждён. Очистка остановлена.')
+
         try:
             adb.run('shell', 'cmd', 'package', 'set-home-activity', '--user', str(current.user), PEACH, check=False)
-            resolved = component(adb.shell('cmd', 'package', 'resolve-activity', '--brief', '--user', current.user,
-                                           '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME'))
+            resolved = resolve_home(adb, current.user)
             progress('Проверка Home через системный запуск и команду ADB…')
             home_verified = verify_home(adb, current.user)
             journal['home_target'] = PEACH
             journal['home_verification'] = home_verified.encode()
+            if home_verified:
+                check_remote_home(watchdog)
             journal['home_roles_target'] = home_roles(adb, current.user, current.props.get('ro.build.version.sdk', ''))
             save_json(path, journal)
         except Exception as failure:
             try:
-                adb.run('shell', 'cmd', 'package', 'set-home-activity', '--user', str(current.user), current.home, check=False)
+                active_home = resolve_home(adb, current.user)
+                if not concrete_home(active_home) or active_home in (PEACH, component(current.home)):
+                    restore_original_home(watchdog)
             except Exception as rollback_failure:
                 raise RuntimeError(str(failure) + '\nНе удалось вернуть исходный Home: ' + str(rollback_failure)
                                    + '\nПодключите устройство и используйте сохранённую копию: ' + str(path)) from failure
             raise
         if home_verified:
+            watchdog.confirm()
             journal['home_method'] = 'native' if resolved == PEACH else 'existing_redirect'
             save_json(path, journal)
         else:
-            adb.run('shell', 'cmd', 'package', 'set-home-activity', '--user', str(current.user), current.home, check=False)
+            restore_original_home(watchdog)
             if allow_home_redirect:
                 progress('Настройка совместимого Home без отключения системных пакетов…')
                 configure_compat(adb, current.user, current.home, journal,
-                                 lambda: save_json(path, journal), progress)
+                                 lambda: save_json(path, journal), progress, confirm_home=confirm_home)
                 journal['home_method'] = 'compatible'
                 save_json(path, journal)
             elif not xiaomi_home_fallback:
@@ -442,6 +491,7 @@ def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress
             if not match or int(match[1]) not in (0, 1):
                 raise ValueError('Не определено исходное состояние штатного Home; ничего не отключено.')
             entry = {'package': stock_package, 'original': int(match[1]), 'confirmed': False}
+            watchdog = HomeWatchdog(adb, current.user, current.home, (stock_package, entry['original']), target=PEACH)
             journal['changes'].append(entry)
             save_json(path, journal)
             progress('Обход Xiaomi: обратимое отключение штатного Home…')
@@ -449,29 +499,47 @@ def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress
             try:
                 adb.shell('am', 'start', '--user', current.user, '-n', PEACH)
                 adb.shell('pm', 'disable-user', '--user', current.user, stock_package)
-                resolved = component(adb.shell('cmd', 'package', 'resolve-activity', '--brief', '--user', current.user,
-                                               '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME'))
+                resolved = resolve_home(adb, current.user)
                 if resolved != PEACH or not verify_home(adb, current.user):
                     raise RuntimeError('После обхода Xiaomi Home не указывает на PeachOS; очистка остановлена.')
+                check_remote_home(watchdog)
             except Exception:
                 adb.shell('pm', 'default-state' if entry['original'] == 0 else 'enable', '--user', current.user, stock_package)
-                adb.shell('cmd', 'package', 'set-home-activity', '--user', current.user, current.home)
+                restore_original_home(watchdog)
                 raise
+            watchdog.confirm()
             entry['confirmed'] = True
+            journal['home_method'] = 'xiaomi'
             save_json(path, journal)
-    for index, (package, state) in enumerate(states.items(), 1):
-        progress(f'Отключение {index}/{len(states)}: {package}')
-        # Intent is durable before shell runs: even a timeout/disconnect can be restored.
-        journal['changes'].append({'package': package, 'original': state, 'confirmed': False})
+    show_status = show_tv_progress and not update_only and bool(
+        apk or (states or set_home) and PEACH.split('/')[0] in current.installed)
+    if show_status and states:
+        show_install_progress(adb, current.user, 2, total=len(states), start=True)
+    completed = False
+    done = 0
+    try:
+        for index, (package, state) in enumerate(states.items(), 1):
+            progress(f'Отключение {index}/{len(states)}: {package}')
+            # Intent is durable before shell runs: even a timeout/disconnect can be restored.
+            journal['changes'].append({'package': package, 'original': state, 'confirmed': False})
+            save_json(path, journal)
+            adb.shell('pm', 'disable-user', '--user', current.user, package)
+            disabled = packages(adb.shell('pm', 'list', 'packages', '-d', '--user', current.user, package))
+            if package not in disabled:
+                raise RuntimeError('Отключение не подтверждено: ' + package + '. Восстановление: ' + str(path))
+            journal['changes'][-1]['confirmed'] = True
+            save_json(path, journal)
+            done = index
+            if show_status and index < len(states):
+                show_install_progress(adb, current.user, 2, index, len(states))
+        journal['complete'] = True
         save_json(path, journal)
-        adb.shell('pm', 'disable-user', '--user', current.user, package)
-        disabled = packages(adb.shell('pm', 'list', 'packages', '-d', '--user', current.user, package))
-        if package not in disabled:
-            raise RuntimeError('Отключение не подтверждено: ' + package + '. Восстановление: ' + str(path))
-        journal['changes'][-1]['confirmed'] = True
-        save_json(path, journal)
-    journal['complete'] = True
-    save_json(path, journal)
+        completed = True
+    finally:
+        if show_status and states:
+            show_install_progress(adb, current.user, 3 if completed else 4, done, len(states))
+    if show_status and not states:
+        show_install_progress(adb, current.user, 3, start=True)
     return path
 
 

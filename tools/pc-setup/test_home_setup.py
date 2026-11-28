@@ -158,6 +158,10 @@ class HomeAdb:
             return STOCK
         if args[:3] == ('cmd', 'package', 'set-home-activity'):
             return 'Success'
+        if args[:2] == ('sh', '-c') and 'PeachOS-watchdog-armed' in args[2]:
+            return 'PeachOS-watchdog-armed'
+        if args[:2] == ('sh', '-c') and 'PeachOS-watchdog-confirmed' in args[2]:
+            return 'PeachOS-watchdog-confirmed'
         if args[:2] == ('dumpsys', 'package'):
             return 'User 0: installed=true enabled=0'
         if args[:4] == ('pm', 'list', 'packages', '-d'):

@@ -15,10 +15,11 @@ from PyObjCTools import AppHelper
 
 from catalog import candidates, FEATURES, REFERENCE, protected
 from core import Adb, discover, wait_for_device, apply_plan, restore, read_preset, inspect_apk, airplay_compatibility, PEACH, Device
-from core import pair_wifi, wifi_services, diagnostic_report, check_home_after_reboot, packages_reenabled
+from network_discovery import find_tvs
+from core import pair_wifi, diagnostic_report, check_home_after_reboot, packages_reenabled
 from host_runtime import cache_adb
 
-VERSION = '1.5.24'
+VERSION = '1.5.25'
 ASSETS = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).parent
 DATA = Path(os.environ.get('PEACHOS_SETUP_DATA', str(Path.home() / 'Library' / 'Application Support' / 'PeachOS TV Setup')))
 
@@ -300,23 +301,54 @@ class Installer(A.NSObject):
             success(result)
         self.sync_controls()
 
+    @objc.python_method
+    def confirm_home(self, seconds):
+        finished = threading.Event()
+        choice = []
+        def respond(accepted):
+            choice.append(accepted)
+            finished.set()
+        AppHelper.callAfter(self.home_confirmation_alert, respond, seconds)
+        return finished.wait(seconds) and choice[0]
+
+    @objc.python_method
+    def home_confirmation_alert(self, respond, seconds):
+        alert = A.NSAlert.alloc().init()
+        alert.setMessageText_('Проверьте кнопку Home')
+        alert.setInformativeText_('Откройте на ТВ любое приложение и нажмите Home на пульте. Если открылся PeachOS TV, подтвердите переход. '
+                                  f'Время на проверку: {seconds} сек. При отмене мастер попробует вернуть исходный Home.')
+        alert.addButtonWithTitle_('Открылся PeachOS TV')
+        alert.addButtonWithTitle_('Вернуть исходный Home')
+        app = A.NSApplication.sharedApplication()
+        def expire(timer):
+            if app.modalWindow() == alert.window():
+                app.abortModal()
+        timer = F.NSTimer.timerWithTimeInterval_repeats_block_(seconds - 1, False, expire)
+        F.NSRunLoop.mainRunLoop().addTimer_forMode_(timer, A.NSModalPanelRunLoopMode)
+        try:
+            accepted = alert.runModal() == A.NSAlertFirstButtonReturn
+        finally:
+            timer.invalidate()
+        respond(accepted)
+
     def findWifi_(self, sender):
-        self.work(lambda: wifi_services(Adb(cache_adb(ASSETS, DATA, 'adb'))), self.show_wifi)
+        self.work(lambda: find_tvs(Adb(cache_adb(ASSETS, DATA, 'adb'))), self.show_wifi)
 
     @objc.python_method
     def show_wifi(self, endpoints):
         if not endpoints:
-            self.message('Поиск телевизора', 'Адреса отладки по Wi-Fi не найдены. Включите отладку на ТВ или введите адрес вручную.')
+            self.message('Поиск телевизора', 'Проверьте, что Mac и ТВ в одной сети. Если macOS запросила доступ '
+                         'к локальной сети, разрешите его и повторите поиск. Адрес ТВ можно ввести вручную.')
             return
         alert = A.NSAlert.alloc().init()
         alert.setMessageText_('Выберите устройство')
         choices = A.NSPopUpButton.alloc().initWithFrame_pullsDown_(A.NSMakeRect(0, 0, 360, 30), False)
-        choices.addItemsWithTitles_(endpoints)
+        choices.addItemsWithTitles_([tv.label for tv in endpoints])
         alert.setAccessoryView_(choices)
         alert.addButtonWithTitle_('Использовать адрес')
         alert.addButtonWithTitle_('Отмена')
         if alert.runModal() == A.NSAlertFirstButtonReturn:
-            self.target.setStringValue_(choices.titleOfSelectedItem())
+            self.target.setStringValue_(endpoints[choices.indexOfSelectedItem()].address)
 
     def pairWifi_(self, sender):
         alert = A.NSAlert.alloc().init()
@@ -421,7 +453,7 @@ class Installer(A.NSObject):
             self.rules.pop(package, None)
         self.selected.clear()
         self.device_label.setStringValue_(' '.join(filter(None, (d.props.get('ro.product.manufacturer'), d.props.get('ro.product.model'), '· Android', d.props.get('ro.build.version.release')))))
-        self.home_choice.setState_(A.NSControlStateValueOff if PEACH.split('/')[0] in d.installed else A.NSControlStateValueOn)
+        self.home_choice.setState_(A.NSControlStateValueOff)
         self.compat_choice.setState_(A.NSControlStateValueOff)
         self.refresh_packages()
         self.status.setStringValue_('Подключено. Выберите операции и проверьте план.')
@@ -551,6 +583,10 @@ class Installer(A.NSObject):
                     frozenset(key for key, choice in self.keep_choices.items() if choice.state()),
                     self.launcher_apk if self.install_choice.state() else None,
                     bool(self.home_choice.state()), bool(self.compat_choice.state()), tuple(self.extras), bool(self.expert_choice.state()), module)
+        if plan.home and not self.device.can_switch_home:
+            self.message('Штатный Home не определён', 'Снимите назначение Home, чтобы установить PeachOS. '
+                         'Или сначала выберите штатный главный экран в настройках ТВ.')
+            return
         if not (plan.apk or plan.home or plan.extras or plan.selected or plan.airplay):
             self.message('План пуст', 'Выберите хотя бы одну операцию.')
             return
@@ -579,14 +615,27 @@ class Installer(A.NSObject):
         text.setHorizontallyResizable_(False)
         text.textContainer().setWidthTracksTextView_(True)
         scroll.setDocumentView_(text)
-        alert.setAccessoryView_(scroll)
+        accessory = A.NSView.alloc().initWithFrame_(A.NSMakeRect(0, 0, 640, 368))
+        scroll.setFrameOrigin_(A.NSMakePoint(0, 28))
+        accessory.addSubview_(scroll)
+        tv_progress = A.NSButton.alloc().initWithFrame_(A.NSMakeRect(0, 0, 590, 24))
+        tv_progress.setButtonType_(A.NSButtonTypeSwitch)
+        tv_progress.setTitle_('Показать ход очистки и итог установки на ТВ')
+        tv_progress.setState_(A.NSControlStateValueOn)
+        accessory.addSubview_(tv_progress)
+        alert.setAccessoryView_(accessory)
         alert.addButtonWithTitle_('Применить')
         alert.addButtonWithTitle_('Отмена')
         if alert.runModal() != A.NSAlertFirstButtonReturn:
             return
+        update_only = bool(plan.apk and PEACH.split('/')[0] in plan.device.installed
+                           and not (plan.home or plan.extras or plan.selected or plan.airplay))
+        show_on_tv = bool(tv_progress.state())
         self.work(lambda: apply_plan(plan.adb, plan.device, plan.selected, plan.keep, plan.apk, plan.home, DATA / 'backups',
                                     self.progress_text, extra_apks=plan.extras, expert=plan.expert,
-                                    airplay_apk=plan.airplay, allow_home_redirect=plan.compatible), self.applied)
+                                    airplay_apk=plan.airplay, allow_home_redirect=plan.compatible,
+                                    show_tv_progress=show_on_tv, update_only=update_only,
+                                    confirm_home=self.confirm_home if plan.home else None), self.applied)
 
     @objc.python_method
     def applied(self, result):
@@ -694,11 +743,12 @@ def main():
     controller.build()
     app.setDelegate_(controller)
     if len(sys.argv) == 3 and sys.argv[1] == '--self-test':
+        from zeroconf.asyncio import AsyncServiceBrowser
         adb = cache_adb(ASSETS, DATA, 'adb')
         apk = ASSETS / 'PeachOS-TV.apk'
         report = {'installer_version': VERSION, 'ui_backend': 'AppKit', 'tk_loaded': 'tkinter' in sys.modules,
                   'native_scroll_views': 4, 'tabs': controller.tabs.numberOfTabViewItems(),
-                  'apk': apk.exists(), 'airplay_bundled': controller.module is not None, 'simple_default': True,
+                  'apk': apk.exists(), 'mdns': callable(AsyncServiceBrowser), 'airplay_bundled': controller.module is not None, 'simple_default': True,
                   'adb_version': Adb(adb).run('version', target=False),
                   'apk_sha256': hashlib.sha256(apk.read_bytes()).hexdigest(), 'reference_packages': len(REFERENCE['packages'])}
         Path(sys.argv[2]).write_text(json.dumps(report), encoding='utf-8')

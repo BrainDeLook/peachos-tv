@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import os
+import plistlib
 from pathlib import Path
 import shutil
 import subprocess
@@ -45,7 +46,8 @@ def main():
         resources += list(zip(companions, ('PeachOS-AirPlay.apk', 'PeachOS-AirPlay-source.zip', 'LICENSE-AirPlay.txt')))
     command = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onedir',
                '--name', 'PeachOS-TV-Setup', '--distpath', str(output),
-               '--workpath', str(output / 'build' / 'pyinstaller'), '--specpath', str(output / 'build')]
+               '--workpath', str(output / 'build' / 'pyinstaller'), '--specpath', str(output / 'build'),
+               '--collect-submodules', 'zeroconf', '--recursive-copy-metadata', 'zeroconf']
     for source, name in resources:
         destination = stage / name
         shutil.copyfile(source, destination)
@@ -77,6 +79,13 @@ def main():
     machine = os.uname().machine
     if sys.platform == 'darwin':
         app = output / 'PeachOS-TV-Setup.app'
+        info = app / 'Contents' / 'Info.plist'
+        bundle = plistlib.loads(info.read_bytes())
+        bundle['NSLocalNetworkUsageDescription'] = 'PeachOS TV Setup finds your TV and connects over the local network.'
+        bundle['NSBonjourServices'] = ['_androidtvremote2._tcp', '_adb._tcp', '_adb-tls-connect._tcp']
+        info.write_bytes(plistlib.dumps(bundle))
+        subprocess.run(['codesign', '--force', '--sign', '-', str(app)], check=True)
+        subprocess.run(['codesign', '--verify', str(app)], check=True)
         image_root = output / 'build' / 'dmg'
         image_root.mkdir(exist_ok=True)
         shutil.copytree(app, image_root / app.name, dirs_exist_ok=True, symlinks=True)

@@ -56,7 +56,7 @@ class NativeMacTests(unittest.TestCase):
         self.controller.refresh_packages()
         self.assertEqual(['org.example.app999'], self.controller.visible_packages)
         self.assertFalse(self.controller.expert_choice.state())
-        self.assertTrue(self.controller.home_choice.state())
+        self.assertFalse(self.controller.home_choice.state())
         self.assertFalse(self.controller.compat_choice.state())
         self.assertEqual([], list(self.controller.selected))
 

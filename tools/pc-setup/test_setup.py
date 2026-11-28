@@ -29,6 +29,10 @@ class FakeAdb:
 
     def shell(self, *args):
         self.calls.append(args)
+        if args[:2] == ('sh', '-c') and 'PeachOS-watchdog-armed' in args[2]:
+            return 'PeachOS-watchdog-armed'
+        if args[:2] == ('sh', '-c') and 'PeachOS-watchdog-confirmed' in args[2]:
+            return 'PeachOS-watchdog-confirmed'
         if args[:2] == ('dumpsys', 'package'): return 'User 0: installed=true enabled=0'
         if args[:2] == ('pm', 'disable-user'):
             self.disabled.add(args[-1])
@@ -297,13 +301,15 @@ class SetupTests(unittest.TestCase):
             def run(self, *args, **kwargs):
                 if args[0] == 'connect': return 'failed to authenticate'
                 self.polls += 1
-                return 'List of devices attached\n192.168.1.5:5555\t' + ('unauthorized' if self.polls == 1 else 'device')
+                if self.polls == 1:
+                    return 'List of devices attached'
+                return 'List of devices attached\n192.168.1.5:5555\t' + ('unauthorized' if self.polls == 2 else 'device')
         adb = AuthorizingAdb()
         messages = []
         with patch('threading.Event.wait', return_value=False):
             self.assertEqual('192.168.1.5:5555', wait_for_device(adb, '192.168.1.5', threading.Event(), messages.append))
         self.assertTrue(any('Подтвердите' in message for message in messages))
-        self.assertEqual(2, adb.polls)
+        self.assertEqual(3, adb.polls)
 
     def test_authorization_can_be_cancelled_without_device_changes(self):
         event = threading.Event(); event.set()
@@ -572,6 +578,64 @@ class SetupTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_plan(adb, current, [], set(), None, True, Path(folder), xiaomi_home_fallback=True)
         self.assertEqual([], adb.calls)
+
+    def test_cannot_switch_home_when_device_watchdog_is_unavailable(self):
+        current = device()
+        current.installed.add(PEACH.split('/')[0])
+
+        class NoWatchdogAdb(FakeAdb):
+            def shell(self, *args):
+                if args[:2] == ('sh', '-c'):
+                    raise RuntimeError('No watchdog')
+                return super().shell(*args)
+
+        adb = NoWatchdogAdb()
+        with tempfile.TemporaryDirectory() as folder, patch('core.discover', return_value=current):
+            with self.assertRaisesRegex(RuntimeError, 'No watchdog'):
+                apply_plan(adb, current, ['com.miui.tv.analytics'], set(), None, True, Path(folder))
+        self.assertFalse(any('set-home-activity' in call or 'disable-user' in call for call in adb.calls))
+
+    def test_rejected_physical_home_restores_original_before_disarming(self):
+        current = device()
+        current.installed.add(PEACH.split('/')[0])
+
+        class ConfirmingAdb(FakeAdb):
+            home = current.home
+
+            def shell(self, *args):
+                if '-W' in args and args[:2] == ('am', 'start'):
+                    return 'Status: ok'
+                if args[:3] == ('cmd', 'package', 'set-home-activity'):
+                    self.home = args[-1]
+                if args[:3] == ('cmd', 'package', 'resolve-activity'):
+                    return self.home
+                if args[:2] == ('sh', '-c') and 'PeachOS-watchdog-confirmed' in args[2]:
+                    assert self.home == current.home
+                return super().shell(*args)
+
+        adb = ConfirmingAdb()
+        confirm = Mock(return_value=False)
+        with tempfile.TemporaryDirectory() as folder, patch('core.discover', return_value=current), patch(
+                'core.verify_home', return_value=HomeVerification('passed', 'passed')):
+            with self.assertRaises(RuntimeError):
+                apply_plan(adb, current, ['com.miui.tv.analytics'], set(), None, True, Path(folder),
+                           confirm_home=confirm)
+        confirm.assert_called_once_with(45)
+        self.assertEqual(current.home, adb.home)
+        self.assertFalse(adb.disabled)
+
+    def test_tv_progress_announces_interrupted_cleanup_without_reopening_screen(self):
+        current = device()
+        current.installed.add(PEACH.split('/')[0])
+        adb = FakeAdb(fail=True)
+        with tempfile.TemporaryDirectory() as folder, patch('core.discover', return_value=current):
+            with self.assertRaises(TimeoutError):
+                apply_plan(adb, current, ['com.miui.tv.analytics'], set(), None, False, Path(folder),
+                           show_tv_progress=True)
+        notices = [call for call in adb.calls if call[:2] in (('am', 'start'), ('am', 'broadcast'))]
+        self.assertEqual(['start', 'broadcast'], [call[1] for call in notices])
+        self.assertEqual(['2', '4'], [call[call.index('stage') + 1] for call in notices])
+        self.assertEqual('0', notices[-1][notices[-1].index('done') + 1])
 
     def test_tcl_rejected_home_preserves_install_and_stops_before_cleanup_with_specific_advice(self):
         current = device()

@@ -18,7 +18,8 @@ from host_runtime import cache_adb
 
 from catalog import FEATURES, PROFILES, RULES, REFERENCE, candidates
 from core import Adb, discover, wait_for_device, apply_plan, restore, read_preset, inspect_apk, airplay_compatibility, AIRPLAY
-from core import pair_wifi, wifi_services, diagnostic_report, check_home_after_reboot, packages_reenabled
+from network_discovery import find_tvs
+from core import pair_wifi, diagnostic_report, check_home_after_reboot, packages_reenabled
 
 BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).parent
 ASSETS = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else BASE
@@ -31,7 +32,7 @@ else:
     default_data = Path(os.environ.get('XDG_DATA_HOME', str(Path.home() / '.local' / 'share'))) / 'peachos-tv-setup'
 DATA = Path(os.environ.get('PEACHOS_SETUP_DATA', str(default_data)))
 BUNDLED_APK_LABEL = 'Встроенный PeachOS TV'
-SETUP_VERSION = '1.5.24'
+SETUP_VERSION = '1.5.25'
 
 
 def open_folder(path):
@@ -138,7 +139,7 @@ class Wizard:
                                         if self.airplay_module else 'Модуль не включён в этот установщик. В панели остаётся поиск.')
         self.airplay_choices = []
         self.apk = tk.StringVar(value=BUNDLED_APK_LABEL if self.embedded_apk.exists() else str(BASE / 'PeachOS-TV.apk'))
-        self.simple_home = tk.BooleanVar(value=True)
+        self.simple_home = tk.BooleanVar(value=False)
         self.simple_cleanup = tk.BooleanVar(value=False)
         self.simple_hint = tk.StringVar(value='При обновлении сохранятся настройки и порядок приложений.')
 
@@ -546,8 +547,9 @@ class Wizard:
         while not self.events.empty():
             event = self.events.get()
             if event[0] == 'status':
-                if self.advanced:
-                    self.status.set(event[1])
+                self.status.set(event[1])
+            elif event[0] == 'confirm_home':
+                self.home_confirmation_window(event[1], event[2])
             else:
                 if self.wait_window:
                     self.wait_window.destroy()
@@ -564,6 +566,38 @@ class Wizard:
                     self.status.set('Подключитесь снова, чтобы повторить операцию.')
                     self.show_error(event[1])
         self.root.after(80, self.poll)
+
+    def confirm_home(self, seconds):
+        finished = threading.Event()
+        choice = []
+        def respond(accepted):
+            choice.append(accepted)
+            finished.set()
+        self.events.put(('confirm_home', respond, seconds))
+        return finished.wait(seconds) and choice[0]
+
+    def home_confirmation_window(self, respond, seconds):
+        dialog = tk.Toplevel(self.root)
+        dialog.title('Проверьте кнопку Home')
+        dialog.transient(self.root)
+        frame = ttk.Frame(dialog, padding=20)
+        frame.pack(fill='both', expand=True)
+        paragraph(frame, 'Откройте на ТВ любое приложение и нажмите Home на пульте. Если открылся PeachOS TV, подтвердите переход.\n'
+                         f'Время на проверку: {seconds} сек. При отмене мастер попробует вернуть исходный Home.',
+                  style='Muted.TLabel').pack(fill='x', pady=(0, 16))
+        def finish(accepted):
+            dialog.after_cancel(timer)
+            dialog.destroy()
+            respond(accepted)
+        ttk.Button(frame, text='Вернуть исходный Home', command=lambda: finish(False)).pack(side='left')
+        yes = ttk.Button(frame, text='Открылся PeachOS TV', command=lambda: finish(True), style='Accent.TButton')
+        yes.pack(side='right', padx=(12, 0))
+        timer = dialog.after((seconds - 1) * 1000, lambda: finish(False))
+        dialog.protocol('WM_DELETE_WINDOW', lambda: finish(False))
+        dialog.bind('<Escape>', lambda event: finish(False))
+        dialog.grab_set()
+        yes.focus_set()
+        apply_theme(self.root, self.dark_mode.get())
 
     def show_error(self, details):
         if self.advanced:
@@ -622,23 +656,23 @@ class Wizard:
         adb_path = self.adb_path
         def show(endpoints):
             if not endpoints:
-                messagebox.showinfo('Поиск телевизора', 'Адреса отладки по Wi-Fi не найдены. Включите отладку на ТВ или введите адрес вручную.', parent=self.root)
+                messagebox.showinfo('Поиск телевизора', 'ТВ в локальной сети не найдены. Проверьте, что ПК и ТВ в одной сети, или введите адрес вручную.', parent=self.root)
                 return
             dialog = tk.Toplevel(self.root)
             dialog.title('Выберите устройство')
             dialog.transient(self.root)
             frame = ttk.Frame(dialog, padding=18)
             frame.pack(fill='both', expand=True)
-            choices = ttk.Combobox(frame, state='readonly', values=endpoints, width=34)
+            choices = ttk.Combobox(frame, state='readonly', values=[tv.label for tv in endpoints], width=64)
             choices.current(0)
             choices.pack(fill='x', pady=(0, 12))
             def choose():
-                self.target.set(choices.get())
+                self.target.set(endpoints[choices.current()].address)
                 dialog.destroy()
             ttk.Button(frame, text='Использовать адрес', command=choose).pack(anchor='e')
             dialog.grab_set()
             choices.focus_set()
-        self.job(lambda: wifi_services(Adb(portable_adb() if adb_path == str(ASSETS / 'platform-tools' / ADB_NAME)
+        self.job(lambda: find_tvs(Adb(portable_adb() if adb_path == str(ASSETS / 'platform-tools' / ADB_NAME)
                                          else adb_path)), show)
 
     def pair_dialog(self):
@@ -768,11 +802,12 @@ class Wizard:
         already_installed = 'com.gathin.tvhome.backdrops' in d.installed
         self.update_button.configure(state='normal' if already_installed else 'disabled')
         self.simple_device.set(' '.join(filter(None, (d.props.get('ro.product.manufacturer'), d.props.get('ro.product.model')))) or 'Android TV')
-        self.simple_home.set(not already_installed)
+        self.simple_home.set(False)
+        self.home.set(False)
         self.compat_home.set(False)
-        self.simple_home_choice.configure(state='normal')
+        self.simple_home_choice.configure(state='normal' if d.can_switch_home else 'disabled')
         self.simple_hint.set('PeachOS TV уже установлен: обновим до версии из этого мастера. Настройки, порядок и Home сохранятся.' if already_installed
-                             else 'Установим встроенный PeachOS TV. Изменения главного экрана будут перечислены в плане.')
+                             else 'Установим встроенный PeachOS TV. При желании включите назначение Home и проверьте кнопку на пульте.')
         if self.airplay_module:
             reason = airplay_compatibility(self.airplay_module, d.props)
             for choice in self.airplay_choices: choice.configure(state='disabled' if reason else 'normal')
@@ -922,6 +957,10 @@ class Wizard:
                 messagebox.showinfo('Лаунчер ещё не установлен', 'Используйте обычную установку PeachOS TV.')
                 return
             apk, extra_apks, selected, set_home, allow_home_redirect, expert = self.embedded_apk, (), [], False, False, False
+        if set_home and not self.device.can_switch_home:
+            messagebox.showinfo('Штатный Home не определён', 'Снимите назначение Home, чтобы установить PeachOS. '
+                                'Или сначала выберите штатный главный экран в настройках ТВ.', parent=self.root)
+            return
         if airplay_apk:
             reason = airplay_compatibility(self.airplay_module, self.device.props)
             if reason:
@@ -1038,15 +1077,21 @@ class Wizard:
                 details.pack_forget()
         ttk.Checkbutton(content, text='Показать подробный план и список пакетов', variable=details_visible,
                         style='Plain.TCheckbutton', command=toggle_details).pack(anchor='w')
+        tv_progress = tk.BooleanVar(value=True)
+        if not update_only:
+            ttk.Checkbutton(content, text='Показать ход очистки и итог установки на ТВ',
+                            variable=tv_progress, style='Plain.TCheckbutton').pack(anchor='w', pady=(6, 0))
         def apply():
             if expert and selected and not messagebox.askyesno('Подтверждение экспертного плана',
                     'Отключить выбранные пакеты без защиты? Это может привести к окирпичиванию и потере доступа по ADB. Копия не гарантирует восстановление.', parent=window, icon='warning', default='no'):
                 return
+            show_on_tv = tv_progress.get()
             window.destroy()
             self.status.set('Выполняется подтверждённый план. Не отключайте устройство от сети.')
             self.job(lambda: apply_plan(adb, device, selected, keep, apk, set_home, DATA / 'backups', self.progress,
                                        allow_home_redirect=allow_home_redirect, extra_apks=extra_apks, expert=expert, update_only=update_only,
-                                       airplay_apk=airplay_apk), self.completed)
+                                       airplay_apk=airplay_apk, show_tv_progress=show_on_tv,
+                                       confirm_home=self.confirm_home if set_home else None), self.completed)
         action = 'Применить план' if self.advanced else 'Обновить' if 'com.gathin.tvhome.backdrops' in device.installed else 'Установить'
         ttk.Button(controls, text=action, style='Accent.TButton', command=apply).pack(side='right')
         apply_theme(self.root, self.dark_mode.get())
@@ -1097,13 +1142,14 @@ class Wizard:
 if __name__ == '__main__':
     root = tk.Tk()
     if len(sys.argv) == 3 and sys.argv[1] == '--self-test':
+        from zeroconf.asyncio import AsyncServiceBrowser
         root.withdraw()
         app = Wizard(root)
         root.update_idletasks()
         test_adb = portable_adb() if app.adb_path == str(ASSETS / 'platform-tools' / ADB_NAME) else app.adb_path
         Path(sys.argv[2]).write_text(json.dumps({'installer_version': SETUP_VERSION,
                                                'tk': root.tk.call('info', 'patchlevel'), 'rules': len(RULES),
-                                               'adb': bool(app.adb_path), 'apk': app.selected_apk().exists(),
+                                               'adb': bool(app.adb_path), 'apk': app.selected_apk().exists(), 'mdns': callable(AsyncServiceBrowser),
                                                'icon': (ASSETS / 'peachos.ico').exists(), 'tabs': len(app.tabs.tabs()),
                                                'expert_default': app.expert.get(),
                                                'compatible_home_default': app.compat_home.get(),

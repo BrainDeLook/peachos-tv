@@ -53,6 +53,6 @@ foreach ($name in @('adb.exe','AdbWinApi.dll','AdbWinUsbApi.dll','NOTICE.txt')) 
 foreach ($name in @('LICENSE','LICENSE-CleanYourTV')) {
     $assets += @('--add-data', "$(Join-Path $repo $name);.")
 }
-& $Python -m PyInstaller --noconfirm --clean --windowed --onefile --icon (Join-Path $PSScriptRoot 'peachos.ico') --name PeachOS-TV-Setup-Portable --distpath $Output --workpath $buildDir --specpath $buildDir @assets (Join-Path $PSScriptRoot 'wizard.py')
+& $Python -m PyInstaller --noconfirm --clean --windowed --onefile --icon (Join-Path $PSScriptRoot 'peachos.ico') --name PeachOS-TV-Setup-Portable --distpath $Output --workpath $buildDir --specpath $buildDir --collect-submodules zeroconf --recursive-copy-metadata zeroconf @assets (Join-Path $PSScriptRoot 'wizard.py')
 if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
 Write-Output "Ready: $(Join-Path $Output 'PeachOS-TV-Setup-Portable.exe')"
