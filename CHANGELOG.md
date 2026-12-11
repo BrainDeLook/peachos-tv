@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.26
+
+### Русский
+
+- Справочник CleanYourTV обновлён до 3.7.0. В нём 542 профиля устройств и 2234 пакета. Новые записи доступны для справки, автоматические рекомендации по очистке остались прежними.
+- Совместимый Home распознаёт фирменный главный экран Coocaa. На Google TV PeachOS один раз повторно проверяет переход, чтобы вернуть фокус, если штатный лаунчер открылся снова.
+- Установщик защищает штатный лаунчер Skyworth и Coocaa от отключения даже в экспертном режиме.
+- Обновлены установщики Windows, macOS (Apple Silicon и Intel) и Linux. Отдельный APK доступен в релизе.
+
+### English
+
+- Updated the CleanYourTV reference catalog to 3.7.0. It covers 542 device profiles and 2,234 packages. New entries are available for reference and do not change the automatic cleanup recommendations.
+- Compatible Home recognizes Coocaa's stock home screen. On Google TV, PeachOS rechecks the transition once to recover focus if the stock launcher reopens.
+- The installer protects the stock launcher on Skyworth and Coocaa devices from being disabled, including in Expert mode.
+- Updated the installers for Windows, macOS (Apple Silicon and Intel), and Linux. A standalone APK is available with the release.
+
 ## 1.5.25
 
 ### Русский

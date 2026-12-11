@@ -41,6 +41,10 @@ import java.util.Set;
  */
 public class HomeKeyService extends AccessibilityService {
 
+    private static final String GOOGLE_TV_HOME = "com.google.android.apps.tv.launcherx";
+    private static final String[] STOCK_HOME_CATEGORIES = {
+            Intent.CATEGORY_HOME, "android.intent.category.HOME.CC", "android.intent.category.HOME.CC_MAIN"
+    };
     private static volatile HomeKeyService connectedService;
     private Config appliedConfig;
     private boolean appliedKeyFilter, serviceInfoApplied;
@@ -224,6 +228,7 @@ public class HomeKeyService extends AccessibilityService {
         installerProbe.reset();
         stockHomePackage = "";
         stockHome.clear();
+        retryAllowedAt = 0;
         if (settingsChoices != null) {
             settingsChoices.unregisterOnSharedPreferenceChangeListener(settingsChoiceChanged);
             settingsChoices = null;
@@ -292,13 +297,25 @@ public class HomeKeyService extends AccessibilityService {
         if (gamepads != null) { gamepads.stop(); gamepads = null; }
         appliedSetupPackage = "";
         stockHome.clear();
+        if (!stockHomePackage.equals(redirect)) {
+            handler.removeCallbacks(redirectHome);
+            handler.removeCallbacks(recheckHome);
+            retryAllowedAt = 0;
+        }
         stockHomePackage = redirect;
         if (!redirect.isEmpty()) {
-            Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(redirect);
-            for (ResolveInfo ri : getPackageManager().queryIntentActivities(home, PackageManager.MATCH_DISABLED_COMPONENTS)) {
-                stockHome.add(ri.activityInfo.name);
-                // A HOME alias reports its actual Activity class in window events.
-                if (ri.activityInfo.targetActivity != null) stockHome.add(ri.activityInfo.targetActivity);
+            for (String category : STOCK_HOME_CATEGORIES) {
+                Intent home = new Intent(Intent.ACTION_MAIN).addCategory(category).setPackage(redirect);
+                for (ResolveInfo ri : getPackageManager().queryIntentActivities(home, PackageManager.MATCH_DISABLED_COMPONENTS)) {
+                    stockHome.add(ri.activityInfo.name);
+                    // A HOME alias reports its actual Activity class in window events.
+                    if (ri.activityInfo.targetActivity != null) stockHome.add(ri.activityInfo.targetActivity);
+                }
+            }
+            // Some Coocaa firmware names the real boot activity only in this property pair.
+            if (redirect.equals(systemProperty("persist.service.homepage.pkg"))) {
+                String activity = systemProperty("persist.service.homepage.cls");
+                if (!activity.isEmpty()) stockHome.add(activity.startsWith(".") ? redirect + activity : activity);
             }
         }
         // home_key_service.xml subscribes to no events, so the redirect asks for window changes only when it is on.
@@ -340,6 +357,9 @@ public class HomeKeyService extends AccessibilityService {
     }
 
     private boolean handleRemoteEvent(KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN && event.getKeyCode() != KeyEvent.KEYCODE_HOME) {
+            handler.removeCallbacks(recheckHome);
+        }
         if (overlayControls != null && overlayControls.handle(event)) return true;
         if (SettingsKeyBinding.capture(event)) return true;
         if (SettingsKeyBinding.matches(event, getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE))) {
@@ -400,8 +420,27 @@ public class HomeKeyService extends AccessibilityService {
         // stock_home_redirect: the firmware turned the stock launcher back on and its home screen came up.
         if (stockHome.isEmpty() || event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         CharSequence pkg = event.getPackageName(), cls = event.getClassName();
-        if (pkg != null && stockHomePackage.contentEquals(pkg)
-                && cls != null && stockHome.contains(cls.toString())) openHome();
+        if (pkg == null || cls == null) return;
+        if (stockHomePackage.contentEquals(pkg) && stockHome.contains(cls.toString())) {
+            openHome();
+        } else if (!getPackageName().contentEquals(pkg) || !MainActivity.class.getName().contentEquals(cls)) {
+            handler.removeCallbacks(recheckHome);
+        }
+    }
+
+    private static String systemProperty(String key) {
+        try {
+            return (String) Class.forName("android.os.SystemProperties").getMethod("get", String.class).invoke(null, key);
+        } catch (ReflectiveOperationException | RuntimeException unavailable) {
+            return "";
+        }
+    }
+
+    static void cancelHomeRecheck() {
+        HomeKeyService service = connectedService;
+        if (service != null && GOOGLE_TV_HOME.equals(service.stockHomePackage)) {
+            service.handler.removeCallbacks(service.recheckHome);
+        }
     }
 
     /** How long after boot the first bind still counts as "at boot" for probeAtBoot. */
@@ -444,8 +483,13 @@ public class HomeKeyService extends AccessibilityService {
 
     /** Lets the system see the key, so a long press still does what the firmware gives it. */
     private static final long HOME_KEY_DELAY_MS = 250;
+    private static final long HOME_RECHECK_DELAY_MS = 1200;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable redirectHome = this::openHome;
+    private final Runnable recheckHome = () -> {
+        if (!MainActivity.isHomeResumed()) launchHome();
+    };
+    private long retryAllowedAt;
 
     /** stock_home_redirect on the Home key: when the stock home is already on screen (it came up at boot, before
      *  Android bound this service), Home brings it up again with no window change, so the redirect above never
@@ -468,7 +512,19 @@ public class HomeKeyService extends AccessibilityService {
         // The stock Home window event can beat the delayed key fallback. Handle that same press
         // once, without a second HOME intent resetting focus or replaying the transition later.
         handler.removeCallbacks(redirectHome);
-        SystemSettings.start(this, new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(getPackageName())
+        if (launchHome() && GOOGLE_TV_HOME.equals(stockHomePackage)) {
+            long now = SystemClock.uptimeMillis();
+            if (now >= retryAllowedAt) {
+                // launcherx can steal the foreground again without another window event.
+                // Allow one recheck per transition, and never schedule from the recheck itself.
+                retryAllowedAt = now + 2 * HOME_RECHECK_DELAY_MS;
+                handler.postDelayed(recheckHome, HOME_RECHECK_DELAY_MS);
+            }
+        }
+    }
+
+    private boolean launchHome() {
+        return SystemSettings.start(this, new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(getPackageName())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
     }
 

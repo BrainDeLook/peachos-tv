@@ -19,7 +19,7 @@ from network_discovery import find_tvs
 from core import pair_wifi, diagnostic_report, check_home_after_reboot, packages_reenabled
 from host_runtime import cache_adb
 
-VERSION = '1.5.25'
+VERSION = '1.5.26'
 ASSETS = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).parent
 DATA = Path(os.environ.get('PEACHOS_SETUP_DATA', str(Path.home() / 'Library' / 'Application Support' / 'PeachOS TV Setup')))
 
@@ -449,7 +449,7 @@ class Installer(A.NSObject):
         self.adb, self.device = result
         d = self.device
         _, self.rules = candidates(d.props, d.installed, d.user_apps, d.home.split('/')[0])
-        for package in d.protected_packages:
+        for package in d.protected_packages | d.locked_home_packages:
             self.rules.pop(package, None)
         self.selected.clear()
         self.device_label.setStringValue_(' '.join(filter(None, (d.props.get('ro.product.manufacturer'), d.props.get('ro.product.model'), '· Android', d.props.get('ro.build.version.release')))))
@@ -473,6 +473,8 @@ class Installer(A.NSObject):
     def blocked(self, package):
         if not self.device:
             return 'Сначала подключите телевизор.'
+        if package in self.device.locked_home_packages:
+            return 'Штатный лаунчер Skyworth/Coocaa защищён.'
         if self.expert_choice.state():
             return ''
         rule = self.rules.get(package)
@@ -583,7 +585,7 @@ class Installer(A.NSObject):
                     frozenset(key for key, choice in self.keep_choices.items() if choice.state()),
                     self.launcher_apk if self.install_choice.state() else None,
                     bool(self.home_choice.state()), bool(self.compat_choice.state()), tuple(self.extras), bool(self.expert_choice.state()), module)
-        if plan.home and not self.device.can_switch_home:
+        if plan.home and not self.device.supports_home_setup(plan.compatible):
             self.message('Штатный Home не определён', 'Снимите назначение Home, чтобы установить PeachOS. '
                          'Или сначала выберите штатный главный экран в настройках ТВ.')
             return

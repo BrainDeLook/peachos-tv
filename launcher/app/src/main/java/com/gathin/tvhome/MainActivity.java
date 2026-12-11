@@ -101,6 +101,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
     private static final java.lang.ref.WeakReference<MainActivity> NO_HOME = new java.lang.ref.WeakReference<>(null);
     private static java.lang.ref.WeakReference<MainActivity> foregroundHome = NO_HOME;
 
+    static boolean isHomeResumed() {
+        return foregroundHome.get() != null;
+    }
+
     static boolean showForegroundControls() {
         MainActivity home = foregroundHome.get();
         if (home == null || !home.hasWindowFocus()) return false;
@@ -1462,6 +1466,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
     @Override
     public void onUserInteraction() {
         super.onUserInteraction();
+        HomeKeyService.cancelHomeRecheck();
         interactionGeneration++;
         homeRefocusPending = false;
         homeFirstPending = false;

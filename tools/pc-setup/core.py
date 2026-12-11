@@ -90,10 +90,36 @@ class Device:
     user_apps: set[str]
     home: str
     protected_packages: set[str] = field(default_factory=set)
+    vendor_home: str = field(init=False)
+    locked_home_packages: set[str] = field(init=False)
+
+    def __post_init__(self):
+        coocaa_homes = {'com.tianci.movieplatform', 'com.ccos.tv.homepage'}
+        firmware_home = self.props.get('persist.service.homepage.pkg', '')
+        firmware_class = self.props.get('persist.service.homepage.cls', '')
+        skyworth = ('com.smartdevice.global.service' in self.installed
+                    or bool(coocaa_homes & self.installed)
+                    or any(name in self.props.get(key, '').casefold()
+                           for key in ('ro.product.manufacturer', 'ro.product.brand')
+                           for name in ('skyworth', 'coocaa')))
+        self.vendor_home = ''
+        self.locked_home_packages = set()
+        if skyworth:
+            firmware_home_component = f'{firmware_home}/{firmware_class}'
+            if (firmware_home in self.installed and firmware_home not in self.user_apps
+                    and firmware_home != PEACH.split('/')[0] and COMPONENT.fullmatch(firmware_home_component)):
+                self.vendor_home = component(firmware_home_component)
+            self.locked_home_packages = self.installed & (coocaa_homes | {
+                'com.google.android.apps.tv.launcherx', 'com.google.android.tvlauncher',
+                self.vendor_home.split('/')[0], self.home.split('/')[0],
+            })
 
     @property
     def can_switch_home(self):
         return concrete_home(self.home)
+
+    def supports_home_setup(self, compatible):
+        return self.can_switch_home or bool(compatible and self.vendor_home)
 
 
 def concrete_home(home):
@@ -360,6 +386,8 @@ def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress
     for package in selected:
         if package not in current.installed:
             raise ValueError('Пакет больше не установлен: ' + package)
+        if package in current.locked_home_packages:
+            raise ValueError('Штатный лаунчер Skyworth/Coocaa защищён: ' + package)
         if expert:
             continue
         if package not in available or protected(package, current.home.split('/')[0]) or package in current.protected_packages:
@@ -368,7 +396,7 @@ def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress
             raise ValueError('Пакет нужен сохраняемой функции: ' + package)
     if set_home and not (apk or extra_apks or PEACH.split('/')[0] in current.installed):
         raise ValueError('Сначала установите PeachOS TV')
-    if set_home and not current.can_switch_home:
+    if set_home and not current.supports_home_setup(allow_home_redirect):
         raise ValueError('Исходный Home не определён. Назначьте лаунчер вручную в настройках Android.')
     if allow_home_redirect and (not set_home or xiaomi_home_fallback):
         raise ValueError('Совместимый Home требует назначения Home и не сочетается с отключением штатного лаунчера.')
@@ -420,6 +448,14 @@ def apply_plan(adb, device, selected, keep, apk, set_home, backup_root, progress
             launched = adb.run('shell', 'am', 'start', '-W', '--user', str(current.user), '-n', PEACH, timeout=12)
             if not re.search(r'^Status:\s+ok\s*$', launched, re.M):
                 raise RuntimeError('ТВ не подтвердил запуск PeachOS. Штатный Home и приложения сохранены.')
+    if set_home and allow_home_redirect and current.vendor_home:
+        progress('Настройка совместимого Home для Coocaa…')
+        configure_compat(adb, current.user, current.vendor_home, journal,
+                         lambda: save_json(path, journal), progress, confirm_home=confirm_home,
+                         vendor_home=True)
+        journal['home_method'] = 'compatible'
+        save_json(path, journal)
+    elif set_home:
         progress('Назначение PeachOS главным экраном…')
         roles = home_roles(adb, current.user, current.props.get('ro.build.version.sdk', ''))
         journal['home_roles_before'] = roles
@@ -602,7 +638,8 @@ def packages_reenabled(adb, saved, path, keep):
     previous = {entry['package'] for entry in journal['changes'] if entry.get('confirmed') is True}
     reenabled = (previous & current.installed) - current.disabled
     eligible = {package for package in reenabled
-                if package in available and package not in current.protected_packages and not protected(package, home)
+                if package in available and package not in current.protected_packages
+                and package not in current.locked_home_packages and not protected(package, home)
                 and not keep.intersection(available[package].features)}
     return current, eligible, reenabled - eligible
 

@@ -159,7 +159,7 @@ def home_roles(adb, user, sdk):
     return names
 
 
-def verify_home(adb, user, timeout=6):
+def verify_home(adb, user, timeout=6, *, vendor_home=''):
     """Two causal ADB smoke tests. Neither is a claim about a physical remote."""
     adb.run('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP', timeout=8)
     # A known different foreground is mandatory. Pre-opening MainActivity lets an
@@ -198,8 +198,10 @@ def verify_home(adb, user, timeout=6):
             return HomeVerification(**results, reason='verification_origin_not_observed')
 
         if phase == 'intent':
+            target = ('-n', vendor_home) if vendor_home else ('-a', 'android.intent.action.MAIN',
+                                                             '-c', 'android.intent.category.HOME')
             output = adb.run('shell', 'am', 'start', '--user', str(user),
-                             '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME', timeout=8, check=False)
+                             *target, timeout=8, check=False)
         else:
             output = adb.run('shell', 'input', 'keyevent', 'KEYCODE_HOME', timeout=8, check=False)
         if re.search(r'Error:|Exception|unable to resolve|device .*not found|unauthorized', output, re.I):
@@ -337,7 +339,8 @@ def restore_compat(adb, user, change, *, installed=True):
         raise CompatibilityRestoreError(errors, preserve_native=preserve_native)
 
 
-def configure_compat(adb, user, stock_component, journal, save, progress=lambda text: None, *, confirm_home=None):
+def configure_compat(adb, user, stock_component, journal, save, progress=lambda text: None, *,
+                     confirm_home=None, vendor_home=False):
     stock = stock_component.split('/')[0]
     target = BridgeState.parse({'stock_package': stock, 'filter_keys': False})
     status = bridge(adb, user)
@@ -386,7 +389,7 @@ def configure_compat(adb, user, stock_component, journal, save, progress=lambda 
             time.sleep(.25)
         else:
             raise RuntimeError('Прошивка не запустила службу пульта. Очистка остановлена; проверьте разрешение автозапуска на ТВ.')
-        verification = verify_home(adb, user)
+        verification = verify_home(adb, user, vendor_home=stock_component) if vendor_home else verify_home(adb, user)
         journal['home_verification'] = verification.encode()
         save()
         if not verification:

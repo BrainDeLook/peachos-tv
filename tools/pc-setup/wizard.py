@@ -32,7 +32,7 @@ else:
     default_data = Path(os.environ.get('XDG_DATA_HOME', str(Path.home() / '.local' / 'share'))) / 'peachos-tv-setup'
 DATA = Path(os.environ.get('PEACHOS_SETUP_DATA', str(default_data)))
 BUNDLED_APK_LABEL = 'Встроенный PeachOS TV'
-SETUP_VERSION = '1.5.25'
+SETUP_VERSION = '1.5.26'
 
 
 def open_folder(path):
@@ -792,7 +792,7 @@ class Wizard:
         self.adb, self.device = result
         d = self.device
         self.profiles, self.rows = candidates(d.props, d.installed, d.user_apps, d.home.split('/')[0])
-        for package in d.protected_packages: self.rows.pop(package, None)
+        for package in d.protected_packages | d.locked_home_packages: self.rows.pop(package, None)
         self.selected.clear()
         profile = ', '.join(PROFILES[p][0] for p in self.profiles) or 'Общая база; точный профиль не найден'
         self.device_text.set(f"{d.props.get('ro.product.manufacturer', '')} {d.props.get('ro.product.model', '')} · Android {d.props.get('ro.build.version.release', '')} · {profile}")
@@ -819,6 +819,7 @@ class Wizard:
 
     def blocked(self, package):
         if package in self.device.disabled: return 'Уже отключено до этой операции'
+        if package in self.device.locked_home_packages: return 'Штатный лаунчер Skyworth/Coocaa защищён'
         if self.expert.get(): return ''
         if package not in self.rows: return 'Неизвестный или защищённый системный пакет: отключение недоступно'
         kept = [FEATURES[k] for k in self.rows[package].features if self.keep[k].get()]
@@ -957,7 +958,7 @@ class Wizard:
                 messagebox.showinfo('Лаунчер ещё не установлен', 'Используйте обычную установку PeachOS TV.')
                 return
             apk, extra_apks, selected, set_home, allow_home_redirect, expert = self.embedded_apk, (), [], False, False, False
-        if set_home and not self.device.can_switch_home:
+        if set_home and not self.device.supports_home_setup(allow_home_redirect):
             messagebox.showinfo('Штатный Home не определён', 'Снимите назначение Home, чтобы установить PeachOS. '
                                 'Или сначала выберите штатный главный экран в настройках ТВ.', parent=self.root)
             return

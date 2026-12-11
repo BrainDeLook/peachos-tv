@@ -49,6 +49,37 @@ def device(identity='a' * 64):
 
 
 class SetupTests(unittest.TestCase):
+    def test_skyworth_key_service_protects_launcherx_even_in_expert_cleanup(self):
+        stock = 'com.google.android.apps.tv.launcherx'
+        current = Device('test', 'a' * 64, 10, {}, {stock, 'com.smartdevice.global.service'}, set(), set(), PEACH)
+        adb = FakeAdb()
+        with tempfile.TemporaryDirectory() as temp, patch('core.discover', return_value=current):
+            backup = Path(temp)
+            for expert in (False, True):
+                with self.assertRaisesRegex(ValueError, 'Skyworth/Coocaa'):
+                    apply_plan(adb, current, [stock], set(), None, False, backup, expert=expert)
+            self.assertEqual(list(backup.iterdir()), [])
+        self.assertEqual(adb.calls, [])
+
+    def test_vendor_home_uses_compat_route_without_changing_android_home(self):
+        stock = 'com.tianci.movieplatform'
+        boot = 'com.coocaa.homepage.vast.HomePageActivity'
+        current = Device('test', 'a' * 64, 0,
+                         {'persist.service.homepage.pkg': stock, 'persist.service.homepage.cls': boot},
+                         {stock, PEACH.split('/')[0]}, set(), set(), '')
+        adb = FakeAdb()
+        self.assertIn(stock, current.locked_home_packages)
+        self.assertFalse(current.supports_home_setup(False))
+        with tempfile.TemporaryDirectory() as temp, patch('core.discover', return_value=current), \
+                patch('core.configure_compat') as compat:
+            path = apply_plan(adb, current, [], set(), None, True, Path(temp), allow_home_redirect=True)
+            self.assertEqual(compat.call_args.args[2], f'{stock}/{boot}')
+            self.assertTrue(compat.call_args.kwargs['vendor_home'])
+            journal = json.loads(path.read_text(encoding='utf-8'))
+            self.assertEqual(journal['home_method'], 'compatible')
+            self.assertFalse(journal['home_attempted'])
+        self.assertFalse(any('set-home-activity' in call or 'disable-user' in call for call in adb.calls))
+
     def test_wireless_pairing_uses_stdin_and_the_separate_connection_port(self):
         adb = Mock()
         cancelled, progress = threading.Event(), Mock()
