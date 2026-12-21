@@ -9,10 +9,15 @@ android {
     defaultConfig {
         // Opt-in identity for firmware with a package-name HOME allowlist; see docs/devices/xiaomi-mitv-aetp0-dofus.md.
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
+        // Optional Hisense launch listing and Xiaomi MFTP0 standby workaround.
+        manifestPlaceholders = [
+            bootListing: providers.gradleProperty('bootListing').getOrElse('false'),
+            launcherProcessName: providers.gradleProperty('launcherProcessName').getOrElse(applicationId)
+        ]
         minSdk 26
         targetSdk 34
-        versionCode 152
-        versionName '1.5.26'
+        versionCode 153
+        versionName '1.5.27' + providers.gradleProperty('previewSuffix').getOrElse('')
     }
 
     buildTypes {

@@ -377,7 +377,10 @@ final class Config {
         // getExternalFilesDir may ask the storage service to create directories. During boot,
         // use the retained internal theme until the external volume is actually mounted.
         if (!Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState())) return null;
-        return ctx.getExternalFilesDir(null);
+        // Avoid making Android prepare directories on every volume (including read-only NTFS).
+        File primary = new File(Environment.getExternalStorageDirectory(),
+                "Android/data/" + ctx.getPackageName() + "/files");
+        return primary.isDirectory() ? primary : ctx.getExternalFilesDir(null);
     }
 
     static Config load(Context ctx) {

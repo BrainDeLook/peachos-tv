@@ -5,6 +5,25 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class HomeKeyServiceTest {
+    @Test public void searchAllowsResultBurstButDoesNotKeepExtending() {
+        HomeKeyService.SearchWindow search = new HomeKeyService.SearchWindow();
+        assertFalse(search.accepts(100));
+        search.begin(100);
+        assertTrue(search.accepts(200));
+        assertTrue(search.accepts(1600));
+        assertFalse(search.accepts(1700));
+        search.begin(2000);
+        assertTrue(search.accepts(6999));
+        assertFalse(search.accepts(7000));
+    }
+
+    @Test public void physicalHomeEndsSearchImmediately() {
+        HomeKeyService.SearchWindow search = new HomeKeyService.SearchWindow();
+        search.begin(100);
+        search.reset();
+        assertFalse(search.accepts(101));
+    }
+
     private static final long SOON = 45_000L;
 
     @Test public void aTapIsAShortPress() {

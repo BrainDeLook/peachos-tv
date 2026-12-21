@@ -10,6 +10,11 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class RemoteKeysTest {
+    @Test public void notificationHoldUsesSystemPanel() {
+        assertTrue(RemoteKeys.isAction("notifications"));
+        assertEquals(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS,
+                RemoteKeys.globalAction("notifications", 28));
+    }
     // Key names resolved by a stand-in: android.view.KeyEvent isn't available in JVM tests.
     private static int keyCode(String name) {
         if (name.equals("KEYCODE_BUTTON_3")) return 190;

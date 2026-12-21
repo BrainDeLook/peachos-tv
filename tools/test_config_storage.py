@@ -12,10 +12,12 @@ files={
  'android/content/Context.java':'''package android.content;
 import java.io.File;
 public class Context { public int queries; public File directory;
+ public String getPackageName(){return "test.peach";}
  public File getExternalFilesDir(String type){queries++;return directory;} }
 ''',
  'android/os/Environment.java':'''package android.os;
 public final class Environment { public static final String MEDIA_MOUNTED="mounted";
+ public static java.io.File getExternalStorageDirectory(){return new java.io.File(System.getProperty("test.root"));}
  public static String state; public static String getExternalStorageState(){return state;} }
 ''',
  'com/gathin/tvhome/Config.java':'''package com.gathin.tvhome;
@@ -35,6 +37,8 @@ public final class StorageTest {
   if(Config.dir(mounted)!=mounted.directory||mounted.queries!=1)throw new AssertionError("mounted path");checks++;
   Context unavailable=new Context();
   if(Config.dir(unavailable)!=null||unavailable.queries!=1)throw new AssertionError("unavailable path");checks++;
+  File primary=new File(Environment.getExternalStorageDirectory(),"Android/data/test.peach/files");
+  if(!primary.mkdirs()||!primary.equals(Config.dir(mounted))||mounted.queries!=1)throw new AssertionError("existing primary");checks++;
   System.out.println("Config storage: "+checks+" checks passed (real boundary, no directory request before mount)");
  }
 }
@@ -44,4 +48,4 @@ with tempfile.TemporaryDirectory(prefix='peach-config-storage-') as temporary:
  for name,content in files.items():
   path=directory/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(content,encoding='utf-8')
  subprocess.run([str(args.java_home/'bin/javac.exe'),'-d',str(directory),*[str(directory/name) for name in files]],check=True)
- subprocess.run([str(args.java_home/'bin/java.exe'),'-cp',str(directory),'com.gathin.tvhome.StorageTest'],check=True)
+ subprocess.run([str(args.java_home/'bin/java.exe'),'-Dtest.root='+str(directory),'-cp',str(directory),'com.gathin.tvhome.StorageTest'],check=True)

@@ -50,6 +50,20 @@ public class HomeKeyService extends AccessibilityService {
     private boolean appliedKeyFilter, serviceInfoApplied;
     private SharedPreferences settingsChoices;
     private String stockHomePackage = "";
+    private final SearchWindow search = new SearchWindow();
+
+    // Google TV displays Assistant results inside the stock Home activity.
+    static final class SearchWindow {
+        private long until;
+        void begin(long now) { until = now + 5000; }
+        void reset() { until = 0; }
+        boolean accepts(long now) {
+            if (now >= until) return false;
+            // Repeated window events must never extend the original deadline.
+            until = Math.min(until, now + 1500);
+            return true;
+        }
+    }
     private volatile String appliedSetupPackage = "";
     private final InstallerProbe installerProbe = new InstallerProbe();
 
@@ -114,7 +128,7 @@ public class HomeKeyService extends AccessibilityService {
         @Override public boolean filtering() { return connectedService == HomeKeyService.this && appliedConfig != null && appliedKeyFilter
                 && (gamepads == null || !gamepads.isPassingThrough()); }
         @Override public boolean handle(KeyEvent event) { return handleRemoteEvent(event); }
-        @Override public void cancelGestures() { if (settingsButton != null) settingsButton.cancel(); handler.removeCallbacks(redirectHome); }
+        @Override public void cancelGestures() { if (settingsButton != null) settingsButton.cancel(); handler.removeCallbacks(redirectHome); handler.removeCallbacks(stockWindowRedirect); }
     };
 
     /** Receiver writes are applied on the helper's main thread without another full theme scan. */
@@ -227,6 +241,7 @@ public class HomeKeyService extends AccessibilityService {
         appliedSetupPackage = "";
         installerProbe.reset();
         stockHomePackage = "";
+        search.reset();
         stockHome.clear();
         retryAllowedAt = 0;
         if (settingsChoices != null) {
@@ -298,6 +313,8 @@ public class HomeKeyService extends AccessibilityService {
         appliedSetupPackage = "";
         stockHome.clear();
         if (!stockHomePackage.equals(redirect)) {
+            search.reset();
+            handler.removeCallbacks(stockWindowRedirect);
             handler.removeCallbacks(redirectHome);
             handler.removeCallbacks(recheckHome);
             retryAllowedAt = 0;
@@ -387,8 +404,21 @@ public class HomeKeyService extends AccessibilityService {
             }
             return true;
         }
-        if (RemoteKeys.handle(this, event, appKeys.get(event.getKeyCode()),
-                holdAppKeys.get(event.getKeyCode()))) return true;
+        int code = event.getKeyCode();
+        String tap = appKeys.get(code), hold = holdAppKeys.get(code);
+        if (code == KeyEvent.KEYCODE_HOME) {
+            search.reset();
+            // A hold-only binding must not swallow a normal trip Home.
+            if (hold != null && tap == null) {
+                if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+                    if (RemoteKeys.target(null, hold, event.getEventTime() - event.getDownTime()) == null)
+                        openHome();
+                    else RemoteKeys.launch(this, hold);
+                }
+                return true;
+            }
+        }
+        if (RemoteKeys.handle(this, event, tap, hold)) return true;
         if (event.getKeyCode() == KeyEvent.KEYCODE_HOME && !stockHome.isEmpty()) {
             redirectHomeKey(event);
             return false;
@@ -421,10 +451,36 @@ public class HomeKeyService extends AccessibilityService {
         if (stockHome.isEmpty() || event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         CharSequence pkg = event.getPackageName(), cls = event.getClassName();
         if (pkg == null || cls == null) return;
-        if (stockHomePackage.contentEquals(pkg) && stockHome.contains(cls.toString())) {
-            openHome();
-        } else if (!getPackageName().contentEquals(pkg) || !MainActivity.class.getName().contentEquals(cls)) {
+        boolean stock = stockHomePackage.contentEquals(pkg);
+        boolean google = GOOGLE_TV_HOME.equals(stockHomePackage);
+        if (stock && stockHome.contains(cls.toString())) {
+            if (!google) {
+                openHome();
+                return;
+            }
+            handler.removeCallbacks(redirectHome);
             handler.removeCallbacks(recheckHome);
+            if (!search.accepts(SystemClock.elapsedRealtime())) {
+                // Assistant can briefly expose Home before starting the requested app.
+                handler.removeCallbacks(stockWindowRedirect);
+                handler.postDelayed(stockWindowRedirect, 150);
+            }
+        } else if (google && ("com.google.android.katniss".contentEquals(pkg)
+                || (stock && cls.toString().contains("LauncherDeepLink")))) {
+            search.begin(SystemClock.elapsedRealtime());
+            handler.removeCallbacks(stockWindowRedirect);
+            handler.removeCallbacks(redirectHome);
+            handler.removeCallbacks(recheckHome);
+        } else if (!stock && !getPackageName().contentEquals(pkg)) {
+            handler.removeCallbacks(recheckHome);
+            // Do not mistake a closing dialog or a SystemUI toast for an app launch.
+            if (google && cls.toString().startsWith(pkg + ".")) {
+                handler.removeCallbacks(stockWindowRedirect);
+            }
+        } else if (getPackageName().contentEquals(pkg)) {
+            handler.removeCallbacks(stockWindowRedirect);
+            handler.removeCallbacks(redirectHome);
+            if (!MainActivity.class.getName().contentEquals(cls)) handler.removeCallbacks(recheckHome);
         }
     }
 
@@ -440,6 +496,8 @@ public class HomeKeyService extends AccessibilityService {
         HomeKeyService service = connectedService;
         if (service != null && GOOGLE_TV_HOME.equals(service.stockHomePackage)) {
             service.handler.removeCallbacks(service.recheckHome);
+            service.handler.removeCallbacks(service.redirectHome);
+            service.handler.removeCallbacks(service.stockWindowRedirect);
         }
     }
 
@@ -486,6 +544,7 @@ public class HomeKeyService extends AccessibilityService {
     private static final long HOME_RECHECK_DELAY_MS = 1200;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable redirectHome = this::openHome;
+    private final Runnable stockWindowRedirect = this::openHome;
     private final Runnable recheckHome = () -> {
         if (!MainActivity.isHomeResumed()) launchHome();
     };
@@ -512,6 +571,7 @@ public class HomeKeyService extends AccessibilityService {
         // The stock Home window event can beat the delayed key fallback. Handle that same press
         // once, without a second HOME intent resetting focus or replaying the transition later.
         handler.removeCallbacks(redirectHome);
+        handler.removeCallbacks(stockWindowRedirect);
         if (launchHome() && GOOGLE_TV_HOME.equals(stockHomePackage)) {
             long now = SystemClock.uptimeMillis();
             if (now >= retryAllowedAt) {

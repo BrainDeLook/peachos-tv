@@ -207,6 +207,25 @@ final class InputRepository {
         }
     }
 
+    static boolean openVendorPanel(Context context, Config config) {
+        Intent panel = new Intent(config.sourcePanelAction);
+        ComponentName component = ComponentName.unflattenFromString(config.sourcePanelService);
+        if (component == null) return false;
+        panel.setComponent(component);
+        int equal = config.sourcePanelExtra.indexOf('=');
+        if (equal > 0) {
+            try { panel.putExtra(config.sourcePanelExtra.substring(0, equal).trim(), Integer.parseInt(config.sourcePanelExtra.substring(equal + 1).trim())); }
+            catch (NumberFormatException invalid) { Log.w("PeachInputs", "Invalid source-panel extra"); }
+        }
+        if (context.getPackageManager().resolveActivity(panel, 0) != null) {
+            if (SystemSettings.start(context, panel)) return true;
+        } else {
+            try { if (context.startService(panel) != null) return true; }
+            catch (SecurityException | IllegalStateException | IllegalArgumentException unavailable) { Log.w("PeachInputs", "Source panel unavailable", unavailable); }
+        }
+        return false;
+    }
+
     void open(Entry entry) {
         switch (entry.kind) {
             case INPUT:
@@ -219,19 +238,14 @@ final class InputRepository {
                 if (CoocaaSources.open(context, entry.coocaa)) return;
                 break;
             case PANEL:
-                Intent panel = new Intent(config.sourcePanelAction);
-                ComponentName component = ComponentName.unflattenFromString(config.sourcePanelService);
-                if (component != null) panel.setComponent(component);
-                int equal = config.sourcePanelExtra.indexOf('=');
-                if (equal > 0) {
-                    try { panel.putExtra(config.sourcePanelExtra.substring(0, equal).trim(), Integer.parseInt(config.sourcePanelExtra.substring(equal + 1).trim())); }
-                    catch (NumberFormatException invalid) { Log.w("PeachInputs", "Invalid source-panel extra"); }
-                }
-                if (context.getPackageManager().resolveActivity(panel, 0) != null) {
-                    if (SystemSettings.start(context, panel)) return;
-                } else {
-                    try { if (context.startService(panel) != null) return; }
-                    catch (SecurityException | IllegalStateException | IllegalArgumentException unavailable) { Log.w("PeachInputs", "Source panel unavailable", unavailable); }
+                if (openVendorPanel(context, config)) return;
+                Intent stock = new Intent(MainActivity.ACTION_VIEW_INPUTS);
+                // Never route back into our own InputsRequestActivity from the panel.
+                for (android.content.pm.ResolveInfo match : context.getPackageManager()
+                        .queryIntentActivities(stock, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)) {
+                    String pkg = match.activityInfo.packageName;
+                    if (!context.getPackageName().equals(pkg)
+                            && SystemSettings.start(context, new Intent(stock).setClassName(pkg, match.activityInfo.name))) return;
                 }
         }
         Toast.makeText(context, R.string.not_available, Toast.LENGTH_SHORT).show();

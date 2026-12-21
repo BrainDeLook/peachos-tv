@@ -167,6 +167,7 @@ final class RemoteKeys {
      */
     static int globalAction(String target, int sdk) {
         switch (target) {
+            case "notifications": return AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS;
             case "back": return AccessibilityService.GLOBAL_ACTION_BACK;
             case "home": return AccessibilityService.GLOBAL_ACTION_HOME;
             case "recents": return AccessibilityService.GLOBAL_ACTION_RECENTS;
@@ -179,7 +180,7 @@ final class RemoteKeys {
     static boolean isAction(String target) {
         switch (target) {
             case "back": case "home": case "recents": case "mute": case "sleep":
-            case "screensaver": case "settings": case "wifi":
+            case "screensaver": case "settings": case "wifi": case "notifications":
                 return true;
             default:
                 return false;

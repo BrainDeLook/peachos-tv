@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5.27
+
+### Русский
+
+- Обновлены установщики для Windows, macOS (Apple Silicon и Intel) и Linux x86_64. В справочнике [CleanYourTV 3.8.0](https://github.com/Gathin23/cleanyourtv/tree/v3.8.0/examples) теперь 552 профиля устройств и 2246 пакетов. Автоматические рекомендации по очистке не изменились.
+- На Google TV «Совместимый Home» теперь оставляет на экране результаты голосового поиска и даёт Ассистенту время открыть выбранное приложение.
+- Если для Home назначено только удержание, короткое нажатие возвращает на главный экран. Для удержания доступно действие `notifications`. Если фирменная панель источников не запускается, PeachOS пробует открыть системную.
+- При запуске лаунчер использует существующую папку темы, чтобы избежать задержек из-за USB-накопителей, доступных только для чтения.
+- Заставка с часами учитывает глубину цвета обоев. При возврате на главный экран индикатор CPU сохраняет последнее значение до нового замера.
+- Для самостоятельной сборки добавлены параметры совместимости с автозапуском Hisense и режимом сна Xiaomi MFTP0. В стандартном APK они выключены.
+
+### English
+
+- Updated the installers for Windows, macOS (Apple Silicon and Intel), and Linux x86_64. The [CleanYourTV 3.8.0](https://github.com/Gathin23/cleanyourtv/tree/v3.8.0/examples) reference catalog now covers 552 device profiles and 2,246 packages. Automatic cleanup recommendations are unchanged.
+- On Google TV, Compatible Home keeps voice search results visible and gives Assistant time to open the requested app.
+- If only a long press is mapped to Home, tapping Home still opens the launcher. Long presses can now trigger `notifications`. If the vendor input panel fails to open, PeachOS tries the system input picker.
+- The launcher reuses the existing theme directory at startup to avoid delays caused by read-only USB drives.
+- The clock screensaver respects wallpaper color depth. When you return Home, the CPU display keeps the last reading until the next sample.
+- Custom builds can opt into Hisense Launch Management support and a Xiaomi MFTP0 standby workaround. Both options are off in the standard APK.
+
 ## 1.5.26
 
 ### Русский

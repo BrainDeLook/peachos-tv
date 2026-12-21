@@ -38,6 +38,15 @@ public class SettingsButtonTest {
         assertFalse(gesture.held());
         assertFalse(gesture.up(1000, 2000, 500));
     }
+    @Test public void nextDownAtPreviousUpTimeIsANewGesture() {
+        SettingsButton.Gesture gesture = new SettingsButton.Gesture();
+        gesture.down(100);
+        assertTrue(gesture.held());
+        assertFalse(gesture.up(100, 800, 500));
+        assertTrue(gesture.down(800));
+        assertFalse(gesture.up(800, 850, 500));
+        assertFalse(gesture.held());
+    }
     @Test public void nextPressCanOpenAgain() {
         SettingsButton.Gesture gesture = new SettingsButton.Gesture();
         gesture.down(1000); gesture.held(); gesture.up(1000, 1600, 500);

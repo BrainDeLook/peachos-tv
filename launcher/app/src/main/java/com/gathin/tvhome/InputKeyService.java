@@ -32,6 +32,7 @@ public class InputKeyService extends AccessibilityService {
     /** Stops key filtering while a game controller is connected; null unless gamepad_passthrough and key_filter. */
     private GamepadPassthrough gamepads;
     private boolean configured, filterRequested;
+    private Config panelConfig;
     private final RemoteEventCoordinator.Client remoteClient = new RemoteEventCoordinator.Client() {
         @Override public boolean filtering() {
             return configured && filterRequested && (gamepads == null || !gamepads.isPassingThrough());
@@ -49,6 +50,7 @@ public class InputKeyService extends AccessibilityService {
         // restore_key_services: note that this helper runs, so Home can put it back after a force stop.
         repairRecord = config.restoreKeyServices;
         if (repairRecord) ServiceRepair.connected(this, getClass());
+        panelConfig = config.sourcePanelService.isEmpty() ? null : config;
         inputKeycodes = config.inputKeycodes;
         consumeVolumeKeys = config.consumeVolumeKeys;
         appKeys = RemoteKeys.parseAppKeys(config.appKeys);
@@ -86,6 +88,7 @@ public class InputKeyService extends AccessibilityService {
                 holdAppKeys.get(event.getKeyCode()))) return true;
         if (!isInputKey(event.getKeyCode())) return false;
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+            if (panelConfig != null && InputRepository.openVendorPanel(this, panelConfig)) return true;
             if (!SystemSettings.start(this, new Intent(ACTION_VIEW_INPUTS)))
                 SystemSettings.start(this, new Intent(this, MainActivity.class).setAction(MainActivity.ACTION_VIEW_INPUTS));
         }
@@ -108,6 +111,7 @@ public class InputKeyService extends AccessibilityService {
 
     private void stopHelpers() {
         configured = false;
+        panelConfig = null;
         RemoteEventCoordinator.disconnect(RemoteEventCoordinator.INPUT, remoteClient);
         if (gamepads != null) { gamepads.stop(); gamepads = null; }
         if (consumeVolumeKeys) VolumeKeys.stop();

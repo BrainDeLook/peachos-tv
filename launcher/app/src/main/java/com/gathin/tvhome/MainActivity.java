@@ -2596,17 +2596,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
         line.append(part);
     }
 
+    private volatile int lastCpu = -1;
+
     private String readStatsLine() {
-        int cpu = cpuPercent();
-        if (cpu < 0) {
-            try {
-                Thread.sleep(200);             // second sample, so the first line already has a CPU figure
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return "";
-            }
-            cpu = cpuPercent();
-        }
+        // Wait for the next regular sample, keeping the previous value across a resume.
+        int sample = cpuPercent();
+        if (sample >= 0) lastCpu = sample;
+        int cpu = sample == -1 ? lastCpu : sample;
         // Android 8 and later hide /proc/stat from apps on many TVs: then the line leaves CPU out rather than
         // showing a dash that never fills in.
         StringBuilder line = new StringBuilder();

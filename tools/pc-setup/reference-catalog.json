@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/Gathin23/cleanyourtv",
-  "revision": "e48b61303a96f5b1af30b9b879355d3d8863c72a",
-  "profile_count": 542,
+  "revision": "2e51b2920d3c1162cdc1cbbcb760ff745a34e29a",
+  "profile_count": 552,
   "packages": {
     "com.apps.function.gdpr": {
       "profiles": [
@@ -53,6 +53,7 @@
         "byintek-u4",
         "candy-android-tv-dvb",
         "cecotec-shandao",
+        "challenger-qled-50kg190",
         "challenger-r3",
         "chiq-ai-pont",
         "chiq-gtvu65",
@@ -96,6 +97,8 @@
         "haier-hr9216eu",
         "haier-matrixtv-be",
         "haier-matrixtv-de",
+        "haier-oled-tv-ae",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-65u8h",
         "hisense-hg9",
@@ -127,6 +130,7 @@
         "kagis-4k-android-tv-yeongdeungpo",
         "karbonn-swtv-20ae",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "kogan-g7",
         "kogan-gtvu65kg",
@@ -207,6 +211,7 @@
         "realme-smart-tv",
         "redmi-mitv-mooq3",
         "rocktek-g2",
+        "rocktek-g2-next",
         "rocktek-gb1",
         "rocktek-gx1",
         "salora-smart24tv",
@@ -288,6 +293,7 @@
         "strong-srt-43ud6593",
         "super-general-cvte-t972",
         "supersonic-sc-4350gtv",
+        "tanix-tx6s",
         "tcl-32es570f",
         "tcl-32l5a",
         "tcl-32s334",
@@ -391,6 +397,7 @@
         "vu-4k-lushan",
         "vu-vibe-tv",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-horizon-20",
@@ -484,6 +491,7 @@
         "google-tv-streamer-4k-kirkwood",
         "grundig-kunyang",
         "haier-h75s5ug",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-u75-hengshan-android14",
         "homatics-box-4k-v2",
@@ -517,6 +525,7 @@
         "prosonic-bodrum-finch",
         "rca-ai-pont",
         "rocktek-g2",
+        "rocktek-g2-next",
         "rocktek-gx1",
         "sharp-2k-eu",
         "sharp-2t-c32gh3000i",
@@ -556,6 +565,7 @@
         "turbo-x-40as60t",
         "tuvio-td43ufbcv5",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-horizon-20",
@@ -603,6 +613,7 @@
         "gadnic-proj100w",
         "grundig-kunyang",
         "haier-h75s5ug",
+        "haier-s4-50",
         "homatics-box-4k-v2",
         "homatics-box-r-4k-plus",
         "hotack-smart2kpjt",
@@ -636,6 +647,7 @@
         "prismplus-q65-ultra-r10g",
         "prosonic-bodrum-finch",
         "rocktek-g2",
+        "rocktek-g2-next",
         "rocktek-gb1",
         "rocktek-gx1",
         "sankey-smart2ktvse",
@@ -667,6 +679,7 @@
         "turbo-x-40as60t",
         "tuvio-td43ufbcv5",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-horizon-20",
@@ -712,6 +725,7 @@
         "gadnic-proj100w",
         "grundig-kunyang",
         "haier-h75s5ug",
+        "haier-s4-50",
         "homatics-box-4k-v2",
         "homatics-box-r-4k-plus",
         "hotack-smart2kpjt",
@@ -745,6 +759,7 @@
         "prismplus-q65-ultra-r10g",
         "prosonic-bodrum-finch",
         "rocktek-g2",
+        "rocktek-g2-next",
         "rocktek-gb1",
         "rocktek-gx1",
         "sharp-2k-eu",
@@ -775,6 +790,7 @@
         "turbo-x-40as60t",
         "tuvio-td43ufbcv5",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-mogo-4",
@@ -817,6 +833,7 @@
         "gadnic-proj100w",
         "grundig-kunyang",
         "haier-h75s5ug",
+        "haier-s4-50",
         "homatics-box-4k-v2",
         "homatics-box-r-4k-plus",
         "indurama-google-tv-4k-ktc-hongkong",
@@ -849,6 +866,7 @@
         "prismplus-q65-ultra-r10g",
         "prosonic-bodrum-finch",
         "rocktek-g2",
+        "rocktek-g2-next",
         "rocktek-gb1",
         "rocktek-gx1",
         "sharp-2k-eu",
@@ -877,6 +895,7 @@
         "turbo-x-40as60t",
         "tuvio-td43ufbcv5",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-mogo-4",
@@ -964,6 +983,7 @@
         "kalley-r10g",
         "karbonn-swtv-20ae",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "kunft-k8415h40f",
         "liberton-ltv-24h01at",
         "lumio-arc-5",
@@ -1024,6 +1044,8 @@
         "sony-xbr-x805g-sa",
         "sony-xr-65a80j",
         "sony-xr-77a80l",
+        "t-mobile-hy44g",
+        "tanix-tx6s",
         "tcl-32es570f",
         "tcl-32s6200",
         "tcl-43c645",
@@ -1095,6 +1117,7 @@
         "vstv-mt9255t",
         "vu-vibe-tv",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-horizon-20",
@@ -1116,12 +1139,15 @@
       ],
       "optional_profiles": [
         "benq-qs02",
+        "haier-s4-50",
         "hisense-hismarttv-a4",
         "hisense-smarttv-4k-ffm-android11",
         "next-start-pro-4k",
         "nvidia-shield-tv-2019",
         "panasonic-4ktv-0su",
         "prismplus-p4ka-sw6h",
+        "sony-bravia-4k-gb",
+        "sony-bravia-4k-gb-us",
         "sony-bravia-4k-vh1",
         "sony-kd-55xf7596",
         "tcl-40s5400a",
@@ -1172,6 +1198,7 @@
         "grundig-50vlx22ldlbv",
         "grundig-kunyang",
         "haier-h75s5ug",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-65u8h",
         "hisense-hismarttv-a4-android11",
@@ -1192,6 +1219,7 @@
         "jvc-uk-4k-sadang",
         "kagis-4k-android-tv-yeongdeungpo",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "liberton-ltv-24h01at",
         "lumio-vision-7",
@@ -1259,6 +1287,8 @@
         "stellamore-t950s",
         "strong-srt-43ud6593",
         "supersonic-sc-4350gtv",
+        "t-mobile-hy44g",
+        "tanix-tx6s",
         "tcl-32es570f",
         "tcl-32s5k",
         "tcl-32s6200",
@@ -1308,6 +1338,7 @@
         "turbo-x-40as60t",
         "tuvio-td43ufbcv5",
         "visio-32",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-horizon-20",
@@ -1321,7 +1352,9 @@
         "anker-nebula-d2426",
         "candy-android-tv-dvb",
         "next-start-pro-4k",
+        "sony-bravia-4k-gb",
         "sony-bravia-4k-vh1",
+        "sony-kd-55xf7596",
         "tcl-32s5400a",
         "tcl-43p7l",
         "tcl-50dp660",
@@ -1329,6 +1362,7 @@
         "tcl-c635",
         "tcl-g10-google-tv",
         "tcl-qm6k-google-tv",
+        "thomson-65qg7c14",
         "vstv-mt9255t",
         "xiaomi-mitv-moor2",
         "xiaomi-tv-a-pro-2026"
@@ -1424,6 +1458,7 @@
         "kagis-4k-android-tv-yeongdeungpo",
         "karbonn-swtv-20ae",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "kunft-k8415h40f",
         "liberton-ltv-24h01at",
@@ -1508,6 +1543,7 @@
         "sony-xbr-x900e",
         "strong-srt-43ud6593",
         "supersonic-sc-4350gtv",
+        "t-mobile-hy44g",
         "tcl-32es570f",
         "tcl-32l5a",
         "tcl-32s334",
@@ -1588,6 +1624,7 @@
         "benq-qs02",
         "candy-android-tv-dvb",
         "epson-ls800",
+        "haier-s4-50",
         "motorola-mt4310",
         "tcl-32s5400a",
         "xiaomi-mitv-ayfr0"
@@ -1683,6 +1720,7 @@
         "thomson-sppl-4k-sw6h",
         "toshiba-65ua2363dg",
         "turbo-x-40as60t",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xiaomi-mitv-ayfr0",
@@ -1739,6 +1777,7 @@
         "thomson-sppl-4k-sw6h",
         "toshiba-65ua2363dg",
         "turbo-x-40as60t",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xiaomi-mitv-afmu1",
@@ -1826,6 +1865,7 @@
         "indurama-google-tv-4k-ktc-hongkong",
         "jvc-lt-43km348",
         "karbonn-swtv-20ae",
+        "kivi-65u710kb",
         "lyncast-x3aq",
         "mediatek-m7332",
         "next-nek7",
@@ -1840,6 +1880,7 @@
         "skyworth-43e6a",
         "skyworth-4k-google-tv-stick",
         "sony-xbr-x805g-sa",
+        "t-mobile-hy44g",
         "tcl-43p615",
         "tcl-50p615",
         "tcl-55ep640",
@@ -1920,6 +1961,7 @@
         "kalley-43g200",
         "karbonn-swtv-20ae",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "kogan-gtvu65kg",
         "lumio-arc-5",
@@ -2040,6 +2082,7 @@
       ],
       "optional_profiles": [
         "amazon-fire-tv-stick-lite-2020",
+        "sony-bravia-4k-gb",
         "sony-kd-43x8200e",
         "tcl-43p7l",
         "tcl-50dp660",
@@ -2124,6 +2167,7 @@
         "impex-evoq-4k",
         "indurama-google-tv-4k-ktc-hongkong",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "kogan-gtvu65kg",
         "koryo-smart-tv-hi3751v553",
         "motorola-mt4310",
@@ -2206,6 +2250,7 @@
         "byintek-t5-max",
         "chiq-m75q10s",
         "dangbei-atom",
+        "haier-oled-tv-ae",
         "jvc-4k-isdb-ktc-hongkong",
         "kodak-55ca0909",
         "liberton-ltv-24h01at",
@@ -2216,6 +2261,8 @@
         "philips-65oled807",
         "philips-65oled907",
         "philips-77oled810",
+        "sony-bravia-4k-gb",
+        "sony-kd-55xf7596",
         "sony-xr-65a80j",
         "tcl-32s5400a",
         "tcl-43p7l",
@@ -2229,6 +2276,7 @@
         "toshiba-43v35kp",
         "vstv-mt9255t",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wimius-g2",
         "xiaomi-mitv-aesp0",
         "xiaomi-mitv-moor2",
@@ -2282,6 +2330,7 @@
         "google-tv-streamer-4k-kirkwood",
         "grundig-kunyang",
         "haier-h32s80efx",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-hismart-2k-atv4-hamamatsucho",
         "hisense-hismarttv-a4",
@@ -2526,6 +2575,7 @@
       "profiles": [
         "acer-ar55ar2851udpro",
         "freebox-player-pop",
+        "kivi-65u710kb",
         "koryo-smart-tv-hi3751v553",
         "nokia-streaming-box-8010",
         "onn-4k-plus-2025",
@@ -2569,6 +2619,7 @@
         "rca-ai-pont",
         "rocktek-gx1",
         "sharp-32gf3265e",
+        "tanix-tx6s",
         "tcl-43p615",
         "tcl-55c7k-uk",
         "tcl-55p7k",
@@ -2635,6 +2686,7 @@
         "jvc-lt55mb508",
         "jvc-uk-4k-sadang",
         "kalley-r10g",
+        "kivi-65u710kb",
         "kogan-g7",
         "kogan-gtvu65kg",
         "kunft-k8415h40f",
@@ -2782,6 +2834,7 @@
         "gadnic-proj100w",
         "haier-h75s5ug",
         "haier-matrixtv-de",
+        "haier-oled-tv-ae",
         "hisense-u75-hengshan-android14",
         "hitachi-cdh-le32smart21",
         "homatics-box-4k-v2",
@@ -2801,6 +2854,7 @@
         "philips-google-tv-ta7",
         "prosonic-bodrum-finch",
         "rca-ai-pont",
+        "rocktek-g2-next",
         "rocktek-gx1",
         "salora-smart24tv",
         "sharp-2t-c43gh3000x",
@@ -2814,6 +2868,7 @@
         "sony-xbr-65x900f",
         "sony-xr-65a80j",
         "sony-xr-77a80l",
+        "t-mobile-hy44g",
         "tcl-43p7l",
         "tcl-55p7k",
         "tcl-55s450g",
@@ -2827,6 +2882,7 @@
         "tcl-g10-google-tv",
         "tcl-q7c-google-tv",
         "telekom-tv-sdmc-dv8519b",
+        "thomson-65qg7c14",
         "thomson-atv-r1",
         "toshiba-43v35kp",
         "toshiba-65ua2363dg",
@@ -2901,6 +2957,8 @@
         "epson-ef21",
         "formovie-mprojm05",
         "haier-matrixtv-de",
+        "haier-oled-tv-ae",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-u75-hengshan-android14",
         "homatics-box-4k-v2",
@@ -2908,6 +2966,7 @@
         "indurama-google-tv-4k-ktc-hongkong",
         "kagis-4k-android-tv-yeongdeungpo",
         "karbonn-swtv-20ae",
+        "kivi-65u710kb",
         "kogan-g7",
         "master-g-mga3200",
         "motorola-swtv-24ae-4k",
@@ -2921,12 +2980,15 @@
         "philips-65oled907",
         "philips-77oled810",
         "prosonic-bodrum-finch",
+        "rocktek-g2-next",
         "rocktek-gx1",
         "salora-smart24tv",
         "sharp-aquos-tve19c",
         "skyworth-swtv-20sa-pro",
+        "sony-bravia-4k-gb",
         "sony-bravia-4k-vh21",
         "sony-kd-43x8200e",
+        "sony-kd-55xf7596",
         "tcl-43p7l",
         "tcl-50dp660",
         "tcl-55s450g",
@@ -3054,6 +3116,7 @@
         "haier-h32s80efx",
         "haier-hr9216eu",
         "haier-matrixtv-de",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-hg9",
         "hisense-hismart-2k-atv4-hamamatsucho",
@@ -3082,6 +3145,7 @@
         "kagis-4k-android-tv-yeongdeungpo",
         "karbonn-swtv-20ae",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "kogan-g7",
         "kogan-gtvu65kg",
         "kunft-k8415h40f",
@@ -3290,6 +3354,7 @@
         "vivensis-vx-smart",
         "vu-4k-lushan",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xgimi-horizon-s-pro",
@@ -3332,12 +3397,14 @@
         "dexp-65uhg2",
         "element-e450ad65g",
         "formovie-laser-4k-hanlla",
+        "haier-oled-tv-ae",
         "kodak-55ca0909",
         "lumio-arc-5",
         "metz-43mub8000",
         "nvidia-shield-tv-pro-2019",
         "philco-smart-tv-sunnyvale",
         "rca-ai-pont",
+        "rocktek-g2-next",
         "sharp-2t-c43gh3000x",
         "sharp-32gf3265e",
         "sharp-aquos-tve19c",
@@ -3381,6 +3448,7 @@
         "hitachi-cdh-le32smart21",
         "jvc-lt-43km348",
         "kalley-r10g",
+        "kivi-65u710kb",
         "nokia-r4",
         "nokia-streaming-box-8010",
         "panasonic-4ktv-0su",
@@ -3447,6 +3515,7 @@
         "dangbei-atom",
         "dexp-a651",
         "haier-matrixtv-de",
+        "haier-oled-tv-ae",
         "hisense-65u8h",
         "homatics-box-r-4k-plus",
         "jvc-android-tv-menlo",
@@ -3466,12 +3535,15 @@
         "philips-65oled907",
         "prosonic-bodrum-finch",
         "rca-ai-pont",
+        "rocktek-g2-next",
         "rocktek-gx1",
         "salora-smart24tv",
         "sampo-oled-55zw8212",
         "sharp-32gf3265e",
         "sharp-85hp5465e",
         "skyworth-swtv-20sa-pro",
+        "sony-bravia-4k-gb",
+        "sony-bravia-4k-gb-us",
         "sony-bravia-4k-vh21",
         "sony-kd-43x8200e",
         "sony-kd-49x8000g-hk",
@@ -3500,6 +3572,7 @@
         "toshiba-65ua2363dg",
         "tuvio-td43ufbcv5",
         "visio-32",
+        "wanbo-vali-1-pro",
         "xgimi-mogo-2",
         "xiaomi-mi-4k-laser-projector-150",
         "xiaomi-mi-box-s",
@@ -3896,6 +3969,7 @@
         "tcl-65c7k-google-tv",
         "tcl-g06-google-tv-indonesia",
         "tcl-q7c-google-tv",
+        "thomson-65qg7c14",
         "wimius-g2",
         "xiaomi-mitv-afmu0",
         "xiaomi-mitv-afmu1",
@@ -3994,6 +4068,7 @@
         "salora-smart24tv",
         "sharp-2k-eu",
         "skyworth-4k-google-tv-stick",
+        "skyworth-swtv-21ae",
         "sony-bravia-4k-gb",
         "sony-bravia-4k-ur3",
         "sony-bravia-8-ii",
@@ -4131,6 +4206,7 @@
         "benq-e55-735",
         "benq-e55-760",
         "candy-android-tv-dvb",
+        "challenger-qled-50kg190",
         "chiq-gtvu65",
         "chiq-m75q10s",
         "continental-edison-celed50sav222b6",
@@ -4141,6 +4217,8 @@
         "engy-ai-pont",
         "haier-h75s5ug",
         "haier-hr9216eu",
+        "haier-oled-tv-ae",
+        "haier-s4-50",
         "indurama-google-tv-4k-ktc-hongkong",
         "jvc-lt-43km348",
         "jvc-lt-43km4584",
@@ -4184,6 +4262,7 @@
         "haier-h75s5ug",
         "haier-hr9216eu",
         "haier-matrixtv-be",
+        "haier-oled-tv-ae",
         "jmgo-n1s-4k-lonavla",
         "jmgo-n1s-holan",
         "mediatek-m7332",
@@ -4200,6 +4279,7 @@
       ],
       "optional_profiles": [
         "dexp-65uhg2",
+        "haier-s4-50",
         "oneplus-tv-cebu",
         "tuvio-td43ufbcv5"
       ],
@@ -4226,6 +4306,8 @@
         "haier-h75s5ug",
         "haier-hr9216eu",
         "haier-matrixtv-be",
+        "haier-oled-tv-ae",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-40e2f",
         "hisense-55d3kh",
@@ -4239,6 +4321,7 @@
         "jvc-lt-39vah3055",
         "kagis-4k-android-tv-yeongdeungpo",
         "karbonn-swtv-20ae",
+        "kivi-65u710kb",
         "ktc-4k-smart-tv-hongkong",
         "lumio-arc-5",
         "mediatek-m7332",
@@ -4411,6 +4494,7 @@
         "toshiba-43v35kp",
         "toshiba-65ua2363dg",
         "walton-gsmart-2ktv",
+        "wanbo-vali-1-pro",
         "xiaomi-mitv-aesp0"
       ],
       "notes": [
@@ -4433,6 +4517,7 @@
         "benq-gp520",
         "benq-gv32",
         "bpl-32h-e5341",
+        "challenger-qled-50kg190",
         "chiq-gtvu65",
         "chiq-m75q10s",
         "chiq-u43qm8v",
@@ -4451,6 +4536,7 @@
         "haier-hr9216eu",
         "haier-matrixtv-be",
         "haier-matrixtv-de",
+        "haier-oled-tv-ae",
         "hikeen-smart-rtd285o",
         "hisense-65u8h",
         "hisense-hg9",
@@ -4466,6 +4552,7 @@
         "jmgo-n1s-holan",
         "jvc-4k-smart-tv-elliniko",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "kogan-g7",
         "lumio-vision-7",
         "master-g-2k-smart-tv-jordanfarias",
@@ -4627,6 +4714,7 @@
         "tcl-c635",
         "tcl-g06-google-tv-indonesia",
         "tcl-g08-eu-android12",
+        "thomson-65qg7c14",
         "xgimi-vibe-one"
       ],
       "notes": [
@@ -4739,6 +4827,7 @@
         "tcl-75p635",
         "tcl-c635",
         "tesla-q55e655gus",
+        "thomson-65qg7c14",
         "xiaomi-mitv-afmu0",
         "xiaomi-mitv-moeu0"
       ],
@@ -4752,6 +4841,7 @@
       "profiles": [
         "cecotec-shandao",
         "jvc-lt55mb508",
+        "kivi-65u710kb",
         "panasonic-th-40hs550k",
         "prosonic-bodrum-finch",
         "skyworth-43e6a",
@@ -4795,6 +4885,7 @@
       "profiles": [
         "aipro4k",
         "aqua-matrixtv-ee-50",
+        "challenger-qled-50kg190",
         "haier-matrixtv-de",
         "jvc-4k-smart-tv-elliniko",
         "sharp-85hp5465e",
@@ -4806,8 +4897,8 @@
       "optional_profiles": [],
       "notes": [
         "retail demo mode",
-        "store demo loop",
-        "store/demo mode"
+        "retail demo loop",
+        "store demo loop"
       ]
     },
     "com.iqiyi.i18n.tv": {
@@ -4851,6 +4942,7 @@
         "hisense-65u8h",
         "indurama-google-tv-4k-ktc-hongkong",
         "philips-55oled820",
+        "t-mobile-hy44g",
         "tcl-65c6k-google-tv",
         "tcl-85qm7k-google-tv",
         "tcl-g10-google-tv",
@@ -5262,8 +5354,10 @@
         "dexp-a651",
         "dialog-viu-sei103dl",
         "formovie-laser-4k-hanlla",
+        "haier-s4-50",
         "hikeen-smart-rtd285o",
         "hisense-hismart-2k-atv4-hamamatsucho",
+        "hisense-hismarttv-a4-android11",
         "homatics-box-4k-v2",
         "jvc-4k-isdb-ktc-hongkong",
         "jvc-lt-39vah3055",
@@ -5290,6 +5384,9 @@
         "rocktek-gx1",
         "salora-smart24tv",
         "sharp-32gf3265e",
+        "skyworth-swtv-21ae",
+        "sony-bravia-4k-gb",
+        "sony-bravia-4k-gb-us",
         "sony-bravia-4k-vh2",
         "sony-bravia-bf1",
         "sony-bravia-vu31",
@@ -5299,6 +5396,7 @@
         "sony-kd-55xf8096",
         "sony-xbr-55x805g-br",
         "sony-xr-65a80j",
+        "t-mobile-hy44g",
         "tcl-32s5400a",
         "tcl-32s6200",
         "tcl-43p725",
@@ -5324,6 +5422,7 @@
         "toshiba-cosmos-android-tv",
         "turbo-x-40as60t",
         "tuvio-td43ufbcv5",
+        "wanbo-vali-1-pro",
         "wimius-g2",
         "xgimi-mogo-2",
         "xgimi-z9x-china",
@@ -5394,7 +5493,8 @@
         "portronics-beem-470"
       ],
       "optional_profiles": [
-        "alwtniet-hy320-mini"
+        "alwtniet-hy320-mini",
+        "tanix-tx6s"
       ],
       "notes": [
         "Allwinner OTA",
@@ -5928,7 +6028,9 @@
         "philips-google-tv-ta1",
         "prosonic-bodrum-finch",
         "rca-ai-pont",
+        "rocktek-g2-next",
         "sony-bravia-vu1",
+        "t-mobile-hy44g",
         "tcl-65c6k-google-tv",
         "tcl-65qm8l-google-tv",
         "tcl-beyondtv-jp",
@@ -5937,6 +6039,7 @@
         "tcl-q7c-google-tv",
         "tim-timvision-box-dwt765ti",
         "tim-timvision-box-uzw4010tim",
+        "wanbo-vali-1-pro",
         "xiaomi-f2-fire-tv-aftma2857f",
         "xiaomi-mitv-axfu0"
       ],
@@ -6851,7 +6954,7 @@
         "xiaomi-f2-fire-tv-aftma2857f"
       ],
       "notes": [
-        "Amazon Photos screensaver",
+        "Amazon Photos screensaver (screensaver check above first)",
         "ambient screensaver"
       ]
     },
@@ -7805,6 +7908,7 @@
         "jvc-android-tv-menlo",
         "jvc-lt-39vah3055",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "nvidia-shield-tv-2015",
         "nvidia-shield-tv-2017",
         "nvidia-shield-tv-2019",
@@ -7839,6 +7943,7 @@
         "jvc-android-tv-menlo",
         "jvc-lt-39vah3055",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "nvidia-shield-tv-2015",
         "nvidia-shield-tv-2017",
         "nvidia-shield-tv-2019",
@@ -7926,6 +8031,7 @@
         "hy320",
         "indurama-google-tv-4k-ktc-hongkong",
         "jvc-lt-39vah3055",
+        "kivi-65u710kb",
         "lumio-arc-5",
         "next-start-pro-4k",
         "nvidia-shield-tv-2017",
@@ -7935,6 +8041,8 @@
         "rocktek-gx1",
         "semp-tcl-50p8m",
         "skyworth-4k-google-tv-stick",
+        "t-mobile-hy44g",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro",
         "wimius-g2",
         "xiaomi-smart-projector-c025rgn",
@@ -7954,7 +8062,8 @@
     "com.android.traceur": {
       "profiles": [
         "amazon-fire-tv-stick-4k-max-2023",
-        "lyncast-x3aq"
+        "lyncast-x3aq",
+        "tanix-tx6s"
       ],
       "optional_profiles": [],
       "notes": []
@@ -7996,6 +8105,7 @@
         "hy320",
         "indurama-google-tv-4k-ktc-hongkong",
         "jvc-lt-39vah3055",
+        "kivi-65u710kb",
         "lumio-arc-5",
         "lyncast-x3aq",
         "magcubic-hy300-pro",
@@ -8472,6 +8582,7 @@
         "grundig-50gfu7850b",
         "grundig-50vlx22ldlbv",
         "grundig-kunyang",
+        "haier-s4-50",
         "hisense-hg9",
         "hisense-hismart-2k-atv4-hamamatsucho",
         "hitachi-65qledsm20",
@@ -8479,6 +8590,7 @@
         "jvc-lt55mb508",
         "kagis-4k-android-tv-yeongdeungpo",
         "karbonn-swtv-20ae",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "kunft-k8415h40f",
         "liberton-ltv-24h01at",
@@ -8604,6 +8716,7 @@
         "sony-kdl-43w950d",
         "sony-xbr-x805g-sa",
         "stellamore-t950s",
+        "tanix-tx6s",
         "tcl-55c715",
         "tcl-65x10",
         "xiaomi-mitv-aesp0"
@@ -8641,6 +8754,7 @@
         "hisense-hg9",
         "jvc-uk-4k-sadang",
         "kagis-4k-android-tv-yeongdeungpo",
+        "kivi-65u710kb",
         "mecool-km2",
         "nokia-r4",
         "nokia-streaming-box-8010",
@@ -8846,6 +8960,7 @@
         "eko-4k-bangbae",
         "grundig-50gfu7850b",
         "hitachi-65qledsm20",
+        "kivi-65u710kb",
         "rca-ai-pont",
         "skyworth-swtv-21ae",
         "thomson-43rt1055"
@@ -9035,6 +9150,7 @@
       "optional_profiles": [
         "anker-nebula-mars-3-air",
         "formovie-laser-4k-hanlla",
+        "haier-s4-50",
         "tcl-32s5400a",
         "tcl-40s5400a",
         "tcl-43p725",
@@ -9058,7 +9174,9 @@
         "haier-hr9216eu",
         "haier-hra962x2",
         "haier-l55f5",
-        "haier-matrixtv-be"
+        "haier-matrixtv-be",
+        "haier-oled-tv-ae",
+        "haier-s4-50"
       ],
       "optional_profiles": [],
       "notes": [
@@ -9071,11 +9189,13 @@
       "profiles": [
         "aqua-matrixtv-ee-50",
         "haier-h32s80efx",
-        "haier-matrixtv-de"
+        "haier-matrixtv-de",
+        "haier-oled-tv-ae"
       ],
       "optional_profiles": [],
       "notes": [
-        "Haier hOn IoT service"
+        "Haier hOn IoT service",
+        "Haier hOn appliance service, boot receiver"
       ]
     },
     "com.haier.apps": {
@@ -9087,7 +9207,8 @@
         "haier-h32s80efx",
         "haier-hr9216eu",
         "haier-matrixtv-be",
-        "haier-matrixtv-de"
+        "haier-matrixtv-de",
+        "haier-s4-50"
       ],
       "optional_profiles": [],
       "notes": [
@@ -9105,7 +9226,9 @@
         "haier-h32s80efx",
         "haier-h75s5ug",
         "haier-hr9216eu",
-        "haier-matrixtv-de"
+        "haier-matrixtv-de",
+        "haier-oled-tv-ae",
+        "haier-s4-50"
       ],
       "optional_profiles": [],
       "notes": [
@@ -9130,12 +9253,14 @@
         "aqua-matrixtv-ee-50",
         "haier-h32s80efx",
         "haier-hr9216eu",
-        "haier-matrixtv-de"
+        "haier-matrixtv-de",
+        "haier-oled-tv-ae"
       ],
       "optional_profiles": [],
       "notes": [
         "the \"Haier\" tab on the Google TV home",
-        "the \"Haier\" tab on the Google TV home (re-enabled at boot)"
+        "the \"Haier\" tab on the Google TV home (re-enabled at boot)",
+        "the \"Haier\" tab on the Google TV home; re-enabled at every boot"
       ]
     },
     "com.haier.launcher.haiermatrix": {
@@ -9219,12 +9344,15 @@
       ]
     },
     "com.haier.gamingbar": {
-      "profiles": [],
+      "profiles": [
+        "haier-s4-50"
+      ],
       "optional_profiles": [
         "aqua-matrixtv-ee-50"
       ],
       "notes": [
-        "Haier game-mode overlay, not wanted; firmware re-enables it at boot"
+        "Haier game-mode overlay, not wanted; firmware re-enables it at boot",
+        "Gaming Bar overlay and its global key receivers; process still started at boot"
       ]
     },
     "com.haier.overseastv.bluetoothspeaker": {
@@ -9384,6 +9512,7 @@
         "philips-65pqt8169",
         "philips-google-tv-ta1",
         "prismplus-q65-ultra-r10g",
+        "rocktek-g2-next",
         "sampo-oled-55zw8212",
         "sharp-2t-c43gh3000x",
         "sony-bravia-vu3",
@@ -9636,6 +9765,7 @@
         "grundig-50gfu7850b",
         "grundig-50vlx22ldlbv",
         "grundig-kunyang",
+        "haier-s4-50",
         "hisense-40a4h",
         "hisense-hismart-2k-atv4-hamamatsucho",
         "hisense-hismarttv-a4",
@@ -9714,6 +9844,7 @@
         "jvc-lt55mb508",
         "kagis-4k-android-tv-yeongdeungpo",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "marq-4k-android-tv",
         "metz-40mtc6120z",
         "ok-ai-pont-ikebukuro",
@@ -9761,6 +9892,7 @@
         "jvc-android-tv-menlo",
         "jvc-lt-39vah3055",
         "kagis-4k-android-tv-yeongdeungpo",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "metz-43mub8000",
         "nvidia-shield-tv-2015",
@@ -9797,6 +9929,8 @@
         "sony-kd-65x80j",
         "sony-xr-65a80j",
         "sony-xr-77a80l",
+        "t-mobile-hy44g",
+        "tanix-tx6s",
         "tcl-43c645",
         "tcl-43p615",
         "tcl-43s434",
@@ -9845,6 +9979,8 @@
       ],
       "optional_profiles": [
         "nonete-portable-projector-h726",
+        "sony-bravia-4k-gb",
+        "sony-kd-55xf7596",
         "tcl-50dp660",
         "tcl-65c6k-google-tv",
         "tcl-c635",
@@ -10370,11 +10506,13 @@
     "com.google.android.apps.pixelmigrate": {
       "profiles": [
         "btv-b11",
-        "byintek-u4"
+        "byintek-u4",
+        "tanix-tx6s"
       ],
       "optional_profiles": [],
       "notes": [
-        "Pixel data migration, meaningless on a box"
+        "Pixel data migration, meaningless on a box",
+        "phone-to-TV migration, meaningless once the box is set up"
       ]
     },
     "com.bb.ota": {
@@ -10635,6 +10773,7 @@
         "panasonic-kowloon",
         "rocktek-gx1",
         "skyworth-4k-google-tv-stick",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro"
       ],
       "optional_profiles": [
@@ -10657,6 +10796,7 @@
         "jvc-android-tv-menlo",
         "jvc-lt-39vah3055",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "next-start-pro-4k",
         "nvidia-shield-tv-2015",
         "nvidia-shield-tv-2017",
@@ -10671,6 +10811,7 @@
         "tornado-65ua1400e",
         "toshiba-65ua2363dg",
         "turbo-x-40as60t",
+        "wanbo-vali-1-pro",
         "wanbo-x5-pro"
       ],
       "optional_profiles": [
@@ -10722,10 +10863,13 @@
     },
     "com.google.android.carriersetup": {
       "profiles": [
-        "byintek-u4"
+        "byintek-u4",
+        "tanix-tx6s"
       ],
       "optional_profiles": [],
-      "notes": []
+      "notes": [
+        "carrier setup; a box has no carrier"
+      ]
     },
     "com.android.simappdialog": {
       "profiles": [
@@ -10756,6 +10900,7 @@
         "jvc-android-tv-menlo",
         "jvc-lt-39vah3055",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "lumio-arc-5",
         "magcubic-hy300-pro",
         "mediatek-m7332",
@@ -10772,6 +10917,7 @@
         "siragon-58da7000",
         "skyworth-4k-google-tv-stick",
         "stellamore-t950s",
+        "t-mobile-hy44g",
         "tcl-75p8k",
         "thomson-atv-r1",
         "tornado-65ua1400e",
@@ -10801,6 +10947,7 @@
         "formovie-xming-page-one-tianshan",
         "jvc-android-tv-menlo",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "lumio-arc-5",
         "panasonic-4ktv-0su",
         "panasonic-4ktv-3mup",
@@ -10857,18 +11004,21 @@
       "profiles": [
         "candy-android-tv-dvb",
         "haier-android-tv-dvb2k",
-        "haier-h75s5ug"
+        "haier-h75s5ug",
+        "haier-s4-50"
       ],
       "optional_profiles": [],
       "notes": [
-        "Haier auto-install stub"
+        "Haier auto-install stub",
+        "Haier partner auto-install stub"
       ]
     },
     "com.cvte.haier.tv.appmanager": {
       "profiles": [
         "candy-android-tv-dvb",
         "haier-android-tv-dvb2k",
-        "haier-h75s5ug"
+        "haier-h75s5ug",
+        "haier-s4-50"
       ],
       "optional_profiles": [],
       "notes": [
@@ -10880,19 +11030,28 @@
     "com.haier.apps.evoSmart": {
       "profiles": [
         "candy-android-tv-dvb",
-        "durabrand-durat32isdb"
+        "durabrand-durat32isdb",
+        "haier-oled-tv-ae",
+        "haier-s4-50"
       ],
       "optional_profiles": [],
       "notes": [
-        "store / partner promo"
+        "store / partner promo",
+        "Evo remote-button receiver; comment out with ru.haier.evo if you use the Evo button; re-enabled at every boot",
+        "EVO local-apps catalogue; the remote's EVO button does nothing after this"
       ]
     },
     "ru.haier.evo": {
       "profiles": [
-        "candy-android-tv-dvb"
+        "candy-android-tv-dvb",
+        "haier-oled-tv-ae",
+        "haier-s4-50"
       ],
       "optional_profiles": [],
-      "notes": []
+      "notes": [
+        "Haier Evo (Russia): Yandex Ads, AppMetrica, Firebase push, claims HOME; re-enabled at every boot",
+        "EVO home with AppMetrica, AppsFlyer and Firebase push; its Home accessibility service was not enabled"
+      ]
     },
     "com.mcontent": {
       "profiles": [
@@ -11129,6 +11288,7 @@
         "prosonic-bodrum-finch",
         "rocktek-gx1",
         "skyworth-4k-google-tv-stick",
+        "t-mobile-hy44g",
         "toshiba-65ua2363dg",
         "turbo-x-40as60t"
       ],
@@ -11147,6 +11307,7 @@
         "cecotec-shandao",
         "dcolor-gd2",
         "indurama-google-tv-4k-ktc-hongkong",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "metz-43mub8000",
         "sharp-2k-eu",
@@ -11177,6 +11338,7 @@
         "dcolor-gd2",
         "grundig-50gfu7850b",
         "indurama-google-tv-4k-ktc-hongkong",
+        "kivi-65u710kb",
         "portronics-beem-470",
         "prosonic-bodrum-finch",
         "semp-tcl-50p8m",
@@ -11343,6 +11505,92 @@
         "challenger-32t22bt"
       ],
       "notes": []
+    },
+    "com.ktc.serialport": {
+      "profiles": [
+        "challenger-qled-50kg190",
+        "indurama-google-tv-4k-ktc-hongkong",
+        "ktc-4k-smart-tv-hongkong",
+        "philips-65pqt8169"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "KTC serial-port helper for the factory menu",
+        "KTCAutoTest serial console, runs from boot"
+      ]
+    },
+    "com.ktc.tv.factory": {
+      "profiles": [
+        "challenger-qled-50kg190",
+        "indurama-google-tv-4k-ktc-hongkong",
+        "ktc-4k-smart-tv-hongkong",
+        "philips-65pqt8169"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "KTC factory app",
+        "KtcFactoryKeyService, runs from boot"
+      ]
+    },
+    "ktc.factorymenu.ui": {
+      "profiles": [
+        "challenger-qled-50kg190",
+        "indurama-google-tv-4k-ktc-hongkong",
+        "ktc-4k-smart-tv-hongkong"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "KTC factory menu"
+      ]
+    },
+    "mediatek.factorymenu.ui": {
+      "profiles": [
+        "challenger-qled-50kg190",
+        "dexp-65uhg2",
+        "indurama-google-tv-4k-ktc-hongkong",
+        "kivi-65u710kb",
+        "ktc-4k-smart-tv-hongkong",
+        "oppo-k9-55-oppocnm632",
+        "philips-65pqt8169",
+        "prismplus-p4ka-sw6h",
+        "redmi-mitv-mooq3",
+        "sampo-oled-55zw8212",
+        "skyworth-swtv-22ae-fhd",
+        "toshiba-43v35kp",
+        "vityas-hitv-50-m7332",
+        "walton-gsmart-2ktv",
+        "wimius-g2",
+        "xiaomi-mitv-mooq2",
+        "xiaomi-mitv-moor0"
+      ],
+      "optional_profiles": [
+        "mediatek-m7332",
+        "sharp-2k-eu"
+      ],
+      "notes": [
+        "MediaTek factory menu",
+        "factory menu; never launch it",
+        "MediaTek design/factory menu"
+      ]
+    },
+    "com.electronic.manual": {
+      "profiles": [
+        "challenger-qled-50kg190",
+        "inclo-google-tv-4k",
+        "indurama-google-tv-4k-ktc-hongkong",
+        "jvc-4k-smart-tv-elliniko",
+        "jvc-lt-43km348",
+        "jvc-lt-43km4584",
+        "ktc-4k-smart-tv-hongkong",
+        "master-g-2k-smart-tv-jordanfarias",
+        "siragon-4k-smart-tv-elliniko"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "on-screen user manual",
+        "on-TV e-manual",
+        "e-manual"
+      ]
     },
     "com.apps.factory.ui": {
       "profiles": [
@@ -11558,7 +11806,8 @@
       "profiles": [
         "chihi-hx-p30",
         "lyncast-x3aq",
-        "portronics-beem-470"
+        "portronics-beem-470",
+        "tanix-tx6s"
       ],
       "optional_profiles": [],
       "notes": [
@@ -11634,7 +11883,8 @@
         "portronics-beem-470"
       ],
       "optional_profiles": [
-        "chihi-hx-p30"
+        "chihi-hx-p30",
+        "tanix-tx6s"
       ],
       "notes": [
         "leave; needed before factory reset",
@@ -11699,6 +11949,7 @@
         "chihi-hx-p30",
         "dcolor-gd2",
         "hy320",
+        "kivi-65u710kb",
         "portronics-beem-470",
         "semp-tcl-50p8m"
       ],
@@ -11819,6 +12070,7 @@
         "jvc-lt-39vah3055",
         "jvc-lt-43km348",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "mediatek-m7332",
         "motorola-mt4310",
         "mtc-uk-2k-android-tv",
@@ -12269,6 +12521,7 @@
         "jvc-android-tv-menlo",
         "jvc-lt-39vah3055",
         "jvc-lt-43km348",
+        "kivi-65u710kb",
         "lumio-arc-5",
         "panasonic-4ktv-0su",
         "panasonic-4ktv-3mup",
@@ -12394,6 +12647,7 @@
     "com.android.localtransport": {
       "profiles": [
         "dcolor-gd2",
+        "kivi-65u710kb",
         "portronics-beem-470"
       ],
       "optional_profiles": [
@@ -12441,6 +12695,7 @@
     "com.android.pacprocessor": {
       "profiles": [
         "dcolor-gd2",
+        "kivi-65u710kb",
         "portronics-beem-470"
       ],
       "optional_profiles": [
@@ -12455,6 +12710,7 @@
     "com.android.proxyhandler": {
       "profiles": [
         "dcolor-gd2",
+        "kivi-65u710kb",
         "portronics-beem-470",
         "vstv-mt9255t"
       ],
@@ -12522,34 +12778,6 @@
       "notes": [
         "factory test service",
         "factory AIDL service bridge"
-      ]
-    },
-    "mediatek.factorymenu.ui": {
-      "profiles": [
-        "dexp-65uhg2",
-        "indurama-google-tv-4k-ktc-hongkong",
-        "ktc-4k-smart-tv-hongkong",
-        "oppo-k9-55-oppocnm632",
-        "philips-65pqt8169",
-        "prismplus-p4ka-sw6h",
-        "redmi-mitv-mooq3",
-        "sampo-oled-55zw8212",
-        "skyworth-swtv-22ae-fhd",
-        "toshiba-43v35kp",
-        "vityas-hitv-50-m7332",
-        "walton-gsmart-2ktv",
-        "wimius-g2",
-        "xiaomi-mitv-mooq2",
-        "xiaomi-mitv-moor0"
-      ],
-      "optional_profiles": [
-        "mediatek-m7332",
-        "sharp-2k-eu"
-      ],
-      "notes": [
-        "MediaTek design/factory menu",
-        "factory menu: disabled, never launched",
-        "MediaTek factory menu UI"
       ]
     },
     "com.cvte.tv.at": {
@@ -12694,6 +12922,7 @@
         "metz-43mub8000",
         "nvidia-shield-tv-2019",
         "nvidia-shield-tv-pro-2019",
+        "sony-bravia-4k-gb-us",
         "sony-kd-55xf8096",
         "sony-xbr-55x805g-br",
         "tcl-50ep660",
@@ -12734,6 +12963,7 @@
         "jvc-lt55mb508",
         "jvc-uk-4k-sadang",
         "kivi-43u740nb",
+        "kivi-65u710kb",
         "marq-4k-android-tv"
       ],
       "optional_profiles": [],
@@ -12753,6 +12983,7 @@
         "hisense-hismart-2k-atv4-hamamatsucho",
         "jvc-lt-39vah3055",
         "karbonn-swtv-20ae",
+        "kivi-65u710kb",
         "kodak-55ca0909",
         "metz-43mub8000",
         "mtc-uk-2k-android-tv",
@@ -12811,6 +13042,7 @@
     "com.mediatek.testpq": {
       "profiles": [
         "eko-4k-bangbae",
+        "kivi-65u710kb",
         "noblex-shinjuku",
         "oneplus-tv-y1",
         "panasonic-gs655",
@@ -12818,9 +13050,9 @@
       ],
       "optional_profiles": [],
       "notes": [
+        "applies picture settings at boot",
         "MediaTek picture-quality test tool, starts at boot",
-        "MediaTek picture quality test tool",
-        "MediaTek picture-quality test tool"
+        "MediaTek picture quality test tool"
       ]
     },
     "com.mtc.emanual": {
@@ -13112,6 +13344,7 @@
         "tcl-q10g-pro",
         "tcl-q7c-google-tv",
         "tcl-qm6k-google-tv",
+        "tcl-t6d",
         "tcl-tc8000-ay30a2"
       ],
       "optional_profiles": [
@@ -14581,6 +14814,7 @@
         "glofiish-ix40",
         "rockchip-u1-max",
         "skyworth-43e6a",
+        "tanix-tx6s",
         "thomson-atv-r1",
         "xiaomi-mitv-aesp0"
       ],
@@ -14588,6 +14822,7 @@
         "tcl-50dp660"
       ],
       "notes": [
+        "Google backup transport",
         "Google cloud backup transport"
       ]
     },
@@ -14869,7 +15104,8 @@
     "com.haier.emanual": {
       "profiles": [
         "haier-h32s80efx",
-        "haier-matrixtv-be"
+        "haier-matrixtv-be",
+        "haier-oled-tv-ae"
       ],
       "optional_profiles": [],
       "notes": [
@@ -16254,10 +16490,13 @@
         "hisense-65u8h",
         "hisense-hg9"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "hisense-hismarttv-a4-android11"
+      ],
       "notes": [
         "DeviceAssistant cleaner and \"turbo mode\"",
-        "TvProtector \"speedup\" cleaner"
+        "TvProtector \"speedup\" cleaner",
+        "Device Assistant cleaner"
       ]
     },
     "com.vt.tv.mediacenter": {
@@ -16546,6 +16785,7 @@
       ],
       "optional_profiles": [
         "next-nek7",
+        "sony-bravia-4k-gb",
         "sony-kd-43x8200e",
         "sony-kd-55xf8096",
         "sony-kj-55x9300d",
@@ -17851,6 +18091,7 @@
         "tcl-l40s66e",
         "tcl-q7c-google-tv",
         "tcl-qm6k-google-tv",
+        "tcl-t6d",
         "tcl-uniontv-latin-america",
         "thomson-32he5800"
       ],
@@ -18126,6 +18367,7 @@
       "profiles": [],
       "optional_profiles": [
         "homatics-box-4k-v2",
+        "kivi-65u710kb",
         "skyworth-4k-google-tv-stick",
         "tcl-43s5400a",
         "tcl-55q6cx1",
@@ -18133,8 +18375,8 @@
       ],
       "notes": [
         "Play Store: no app installs or updates",
-        "Google Play Store",
-        "Play Store (+ its child processes)"
+        "Play Store: shared lists keep it; uncomment to remove it",
+        "Google Play Store"
       ]
     },
     "com.google.android.gsf": {
@@ -18594,63 +18836,17 @@
         "KtcStoreMode: in-store demo mode"
       ]
     },
-    "com.electronic.manual": {
-      "profiles": [
-        "inclo-google-tv-4k",
-        "indurama-google-tv-4k-ktc-hongkong",
-        "jvc-4k-smart-tv-elliniko",
-        "jvc-lt-43km348",
-        "jvc-lt-43km4584",
-        "ktc-4k-smart-tv-hongkong",
-        "master-g-2k-smart-tv-jordanfarias",
-        "siragon-4k-smart-tv-elliniko"
-      ],
-      "optional_profiles": [],
-      "notes": [
-        "on-TV e-manual",
-        "on-screen user manual",
-        "e-manual"
-      ]
-    },
-    "com.ktc.serialport": {
-      "profiles": [
-        "indurama-google-tv-4k-ktc-hongkong",
-        "ktc-4k-smart-tv-hongkong",
-        "philips-65pqt8169"
-      ],
-      "optional_profiles": [],
-      "notes": [
-        "KTCAutoTest serial console, runs from boot"
-      ]
-    },
-    "com.ktc.tv.factory": {
-      "profiles": [
-        "indurama-google-tv-4k-ktc-hongkong",
-        "ktc-4k-smart-tv-hongkong",
-        "philips-65pqt8169"
-      ],
-      "optional_profiles": [],
-      "notes": [
-        "KtcFactoryKeyService, runs from boot"
-      ]
-    },
-    "ktc.factorymenu.ui": {
-      "profiles": [
-        "indurama-google-tv-4k-ktc-hongkong",
-        "ktc-4k-smart-tv-hongkong"
-      ],
-      "optional_profiles": [],
-      "notes": []
-    },
     "com.mediatek.wwtv.setupwizard": {
       "profiles": [
         "indurama-google-tv-4k-ktc-hongkong",
+        "kivi-65u710kb",
         "realme-smart-tv",
         "toshiba-43v35kp",
         "vityas-hitv-50-m7332"
       ],
       "optional_profiles": [],
       "notes": [
+        "Bluetooth remote pairing",
         "TV setup wizard (setup already done)",
         "MTK TV setup wizard"
       ]
@@ -19406,6 +19602,132 @@
         "Russian soft keyboard; left enabled, lists never disable a keyboard"
       ]
     },
+    "com.mediatek.mtc.factory": {
+      "profiles": [
+        "kivi-65u710kb"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "GLOBAL_BUTTON and USB attach receivers; never launch it"
+      ]
+    },
+    "com.android.statementservice": {
+      "profiles": [
+        "kivi-65u710kb",
+        "t-mobile-hy44g"
+      ],
+      "optional_profiles": [
+        "tcl-q7c-google-tv"
+      ],
+      "notes": [
+        "Digital Asset Links verification"
+      ]
+    },
+    "com.android.vpndialogs": {
+      "profiles": [
+        "kivi-65u710kb"
+      ],
+      "optional_profiles": [
+        "panasonic-4ktv-3mup",
+        "semp-tcl-50p8m"
+      ],
+      "notes": [
+        "VPN consent dialogs: re-enable before setting up a VPN app",
+        "VPN permission dialogs, kept for VPN apps"
+      ]
+    },
+    "com.android.companiondevicemanager": {
+      "profiles": [
+        "kivi-65u710kb",
+        "lyncast-x3aq",
+        "rockchip-u1-max",
+        "semp-tcl-50p8m",
+        "skyworth-4k-google-tv-stick",
+        "thomson-atv-r1"
+      ],
+      "optional_profiles": [
+        "panasonic-4ktv-3mup",
+        "tcl-q7c-google-tv",
+        "xiaomi-mitv-aesp0"
+      ],
+      "notes": [
+        "companion-app pairing dialogs",
+        "WearOS pairing",
+        "companion-device pairing"
+      ]
+    },
+    "com.google.android.sss.authbridge": {
+      "profiles": [
+        "kivi-65u710kb",
+        "philips-32pfs6402",
+        "philips-49pus6561",
+        "philips-50pus8517",
+        "philips-65oled706",
+        "philips-65oled807",
+        "philips-65oled907",
+        "philips-65pml9506",
+        "sony-kdl-43w950d",
+        "toshiba-43v35kp"
+      ],
+      "optional_profiles": [
+        "philips-50pud7406",
+        "sony-kdl-55w805c",
+        "tcl-50dp660"
+      ],
+      "notes": [
+        "Second Screen Setup auth bridge",
+        "set-up-from-phone helper; candidate from the fifth unit (Italy), one unit only",
+        "Second Screen Setup Auth Bridge (set-up-from-phone helper)"
+      ]
+    },
+    "com.google.android.boot.appsplashscreen": {
+      "profiles": [
+        "kivi-65u710kb",
+        "metz-40mtc6120z",
+        "oneplus-tv-dosa",
+        "oneplus-tv-y1",
+        "realme-smart-tv",
+        "visio-32"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "boot app splash",
+        "Boot splash screen animator"
+      ]
+    },
+    "com.google.android.tv.frameworkpackagestubs": {
+      "profiles": [
+        "kivi-65u710kb"
+      ],
+      "optional_profiles": [],
+      "notes": []
+    },
+    "com.android.certinstaller": {
+      "profiles": [
+        "kivi-65u710kb"
+      ],
+      "optional_profiles": [
+        "panasonic-4ktv-3mup"
+      ],
+      "notes": [
+        "installs user certificates for Wi-Fi/VPN; unused here",
+        "installing CA or Wi-Fi certificates by hand"
+      ]
+    },
+    "com.android.captiveportallogin": {
+      "profiles": [
+        "kivi-65u710kb"
+      ],
+      "optional_profiles": [
+        "panasonic-4ktv-3mup",
+        "tcl-q7c-google-tv"
+      ],
+      "notes": [
+        "hotel/captive-portal Wi-Fi sign-in; keep it on if you use one",
+        "hotel/café Wi-Fi sign-in page: re-enable if you need one",
+        "portal login app for open Wi-Fi"
+      ]
+    },
     "tv.alphonso.alphonso_eula": {
       "profiles": [
         "kodak-55ca0909",
@@ -19659,11 +19981,13 @@
         "portronics-beem-470"
       ],
       "optional_profiles": [
-        "nonete-portable-projector-h726"
+        "nonete-portable-projector-h726",
+        "tanix-tx6s"
       ],
       "notes": [
         "stock USB video player; VLC covers playback",
-        "USB video player"
+        "USB video player",
+        "stock USB video player"
       ]
     },
     "com.htc.screensaver": {
@@ -19676,25 +20000,6 @@
       "notes": [
         "stock screensaver",
         "stock screensaver; ClockDream replaces it"
-      ]
-    },
-    "com.android.companiondevicemanager": {
-      "profiles": [
-        "lyncast-x3aq",
-        "rockchip-u1-max",
-        "semp-tcl-50p8m",
-        "skyworth-4k-google-tv-stick",
-        "thomson-atv-r1"
-      ],
-      "optional_profiles": [
-        "panasonic-4ktv-3mup",
-        "tcl-q7c-google-tv",
-        "xiaomi-mitv-aesp0"
-      ],
-      "notes": [
-        "companion-app pairing dialogs",
-        "WearOS pairing",
-        "companion-device pairing"
       ]
     },
     "com.softwinner.TvdFileManager": {
@@ -19877,20 +20182,6 @@
         "\"Demo Now\" shop demo",
         "\"Demo Now\" store demo app",
         "In-store retail demo"
-      ]
-    },
-    "com.google.android.boot.appsplashscreen": {
-      "profiles": [
-        "metz-40mtc6120z",
-        "oneplus-tv-dosa",
-        "oneplus-tv-y1",
-        "realme-smart-tv",
-        "visio-32"
-      ],
-      "optional_profiles": [],
-      "notes": [
-        "boot app splash",
-        "Boot splash screen animator"
       ]
     },
     "com.airoha.ble.ota": {
@@ -21311,37 +21602,6 @@
       "optional_profiles": [],
       "notes": []
     },
-    "com.android.captiveportallogin": {
-      "profiles": [],
-      "optional_profiles": [
-        "panasonic-4ktv-3mup",
-        "tcl-q7c-google-tv"
-      ],
-      "notes": [
-        "hotel/café Wi-Fi sign-in page: re-enable if you need one",
-        "portal login app for open Wi-Fi"
-      ]
-    },
-    "com.android.certinstaller": {
-      "profiles": [],
-      "optional_profiles": [
-        "panasonic-4ktv-3mup"
-      ],
-      "notes": [
-        "installing CA or Wi-Fi certificates by hand"
-      ]
-    },
-    "com.android.vpndialogs": {
-      "profiles": [],
-      "optional_profiles": [
-        "panasonic-4ktv-3mup",
-        "semp-tcl-50p8m"
-      ],
-      "notes": [
-        "VPN consent dialogs: re-enable before setting up a VPN app",
-        "VPN permission dialogs, kept for VPN apps"
-      ]
-    },
     "com.apps.plugins": {
       "profiles": [],
       "optional_profiles": [
@@ -21780,29 +22040,6 @@
         "Second Screen Setup (set up from phone)",
         "set-up-from-phone helper",
         "Chromecast leftovers (mediashell was already off)"
-      ]
-    },
-    "com.google.android.sss.authbridge": {
-      "profiles": [
-        "philips-32pfs6402",
-        "philips-49pus6561",
-        "philips-50pus8517",
-        "philips-65oled706",
-        "philips-65oled807",
-        "philips-65oled907",
-        "philips-65pml9506",
-        "sony-kdl-43w950d",
-        "toshiba-43v35kp"
-      ],
-      "optional_profiles": [
-        "philips-50pud7406",
-        "sony-kdl-55w805c",
-        "tcl-50dp660"
-      ],
-      "notes": [
-        "Second Screen Setup auth bridge",
-        "set-up-from-phone helper; candidate from the fifth unit (Italy), one unit only",
-        "Second Screen Setup Auth Bridge (set-up-from-phone helper)"
       ]
     },
     "org.droidtv.dms": {
@@ -23331,6 +23568,15 @@
         "TF1+"
       ]
     },
+    "com.tpv.moments": {
+      "profiles": [],
+      "optional_profiles": [
+        "philips-google-tv-ta1"
+      ],
+      "notes": [
+        "Philips Moments: phone photos to the TV by QR code or PIN"
+      ]
+    },
     "com.mediatek.opapp": {
       "profiles": [
         "philips-google-tv-ta7",
@@ -24411,8 +24657,12 @@
       "profiles": [
         "rockchip-u1-max"
       ],
-      "optional_profiles": [],
-      "notes": []
+      "optional_profiles": [
+        "tanix-tx6s"
+      ],
+      "notes": [
+        "the Google app behind voice search and the Assistant"
+      ]
     },
     "com.rockchips.dlna": {
       "profiles": [
@@ -24483,6 +24733,7 @@
       "profiles": [
         "rocktek-gx1",
         "skyworth-4k-google-tv-stick",
+        "t-mobile-hy44g",
         "wanbo-x5-pro"
       ],
       "optional_profiles": [],
@@ -24777,9 +25028,12 @@
       "profiles": [
         "sber-salute-tv-at30a6"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
-        "Sber's own \"YouTube\" wrapper; installed itself after a reboot"
+        "Sber's own \"YouTube\" wrapper; installed itself after a reboot",
+        "Sber's own YouTube wrapper"
       ]
     },
     "ru.sberdevices.videos": {
@@ -24787,7 +25041,9 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "\"Видео\" catalogue"
       ]
@@ -24797,7 +25053,9 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "SberPlay games"
       ]
@@ -24807,7 +25065,9 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "SberPrime subscriptions",
         "SberPrime; re-enabled at boot"
@@ -24818,10 +25078,13 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "\"Детская комната\" (kids room); installed itself after a reboot",
-        "kids room; installed itself during the session"
+        "kids room; installed itself during the session",
+        "\"Детская комната\" (kids room)"
       ]
     },
     "ru.sberdevices.parentcontrol": {
@@ -24829,7 +25092,9 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "parental control",
         "parental control; installed itself during the session"
@@ -24840,7 +25105,9 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "user profiles; the voice assistant still worked without it",
         "user profiles"
@@ -24849,12 +25116,14 @@
     "ru.sberdevices.smarthome.promo": {
       "profiles": [
         "sber-salute-tv-at30a6",
-        "sber-salute-tv-pb766"
+        "sber-salute-tv-pb766",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
         "smart home promo",
-        "smart home promo; re-enabled at boot"
+        "smart home promo; re-enabled at boot",
+        "smart home promo entry"
       ]
     },
     "com.salute.star": {
@@ -24862,7 +25131,9 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "\"Умный дом\" smart home app, ~45 MB resident; installed itself after a reboot",
         "\"Умный дом\" smart home app"
@@ -24873,7 +25144,9 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "Salute browser"
       ]
@@ -24892,10 +25165,13 @@
         "sber-salute-tv-at30a6",
         "sber-salute-tv-pb766"
       ],
-      "optional_profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
       "notes": [
         "\"Настройка провайдеров\", TV provider setup for Sber's channel guide; HDMI unaffected",
-        "\"Настройка провайдеров\", TV provider setup; HDMI unaffected; re-enabled at boot"
+        "\"Настройка провайдеров\", TV provider setup; HDMI unaffected; re-enabled at boot",
+        "\"Настройка провайдеров\", channel guide setup; HDMI unaffected"
       ]
     },
     "ru.sberdevices.starscreensaver": {
@@ -24911,7 +25187,8 @@
     "ru.sberdevices.survey": {
       "profiles": [
         "sber-salute-tv-at30a6",
-        "sber-salute-tv-pb766"
+        "sber-salute-tv-pb766",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
@@ -24921,7 +25198,8 @@
     "ru.sberdevices.openbeta": {
       "profiles": [
         "sber-salute-tv-at30a6",
-        "sber-salute-tv-pb766"
+        "sber-salute-tv-pb766",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
@@ -24932,7 +25210,8 @@
     "ru.sberdevices.bugreporter": {
       "profiles": [
         "sber-salute-tv-at30a6",
-        "sber-salute-tv-pb766"
+        "sber-salute-tv-pb766",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
@@ -24942,7 +25221,8 @@
     "ru.sberdevices.starcleaner": {
       "profiles": [
         "sber-salute-tv-at30a6",
-        "sber-salute-tv-pb766"
+        "sber-salute-tv-pb766",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
@@ -24962,16 +25242,19 @@
     },
     "ru.sberdevices.gamepad.service": {
       "profiles": [
-        "sber-salute-tv-at30a6"
+        "sber-salute-tv-at30a6",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
-        "gamepad service stub"
+        "gamepad service stub",
+        "gamepad service stub, no gamepad was used"
       ]
     },
     "ru.sberdevices.huaweicast": {
       "profiles": [
-        "sber-salute-tv-at30a6"
+        "sber-salute-tv-at30a6",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
@@ -24980,7 +25263,8 @@
     },
     "com.maxhub.screenshare.server.tv": {
       "profiles": [
-        "sber-salute-tv-at30a6"
+        "sber-salute-tv-at30a6",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
@@ -24989,20 +25273,24 @@
     },
     "com.screenshare.platform": {
       "profiles": [
-        "sber-salute-tv-at30a6"
+        "sber-salute-tv-at30a6",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
-        "ScreenShare platform for MHshare"
+        "ScreenShare platform for MHshare",
+        "ScreenShare platform under MHshare"
       ]
     },
     "com.cvte.dssshare.dlna": {
       "profiles": [
-        "sber-salute-tv-at30a6"
+        "sber-salute-tv-at30a6",
+        "sber-salute-tv-t5d"
       ],
       "optional_profiles": [],
       "notes": [
-        "DLNA renderer (Jetty on a random port); a normal app, gone for good once removed"
+        "DLNA renderer (Jetty on a random port); a normal app, gone for good once removed",
+        "DLNA renderer (Jetty on a random port)"
       ]
     },
     "ru.sberdevices.updater": {
@@ -25077,6 +25365,15 @@
       "optional_profiles": [],
       "notes": [
         "Smotreshka"
+      ]
+    },
+    "com.zvuk.tvsalute": {
+      "profiles": [],
+      "optional_profiles": [
+        "sber-salute-tv-t5d"
+      ],
+      "notes": [
+        "Zvuk music"
       ]
     },
     "cn.zeasn.toptech.rtk2851.vstoresubclient": {
@@ -27018,12 +27315,13 @@
       ],
       "optional_profiles": [
         "sony-bravia-4k-ur2",
+        "sony-bravia-4k-ur3",
         "sony-kd-55xe8596"
       ],
       "notes": [
         "Smart Help, also offers a search provider",
-        "Sony help tile (second unit)",
-        "(new)"
+        "on-screen Help",
+        "Sony help tile (second unit)"
       ]
     },
     "com.sony.dtv.imanual": {
@@ -27288,12 +27586,13 @@
       ],
       "optional_profiles": [
         "sony-bravia-4k-gb",
+        "sony-kd-55xf7596",
         "sony-kdl-55w805c"
       ],
       "notes": [
         "YouView, a UK service",
-        "YouView (UK service, not present in Spain firmware but listed for completeness)",
-        "YouView catch-up TV (UK)"
+        "YouView, a UK broadcast service",
+        "YouView (UK service, not present in Spain firmware but listed for completeness)"
       ]
     },
     "com.youview.tv.servicehost": {
@@ -27302,7 +27601,8 @@
         "sony-kd-55x8509c"
       ],
       "optional_profiles": [
-        "sony-bravia-4k-gb"
+        "sony-bravia-4k-gb",
+        "sony-kd-55xf7596"
       ],
       "notes": [
         "YouView's reporting and update services"
@@ -27316,6 +27616,7 @@
       "optional_profiles": [
         "sony-bravia-4k-gb",
         "sony-kd-43x8200e",
+        "sony-kd-55xf7596",
         "sony-kdl-55w805c"
       ],
       "notes": [
@@ -27331,7 +27632,8 @@
       ],
       "optional_profiles": [
         "sony-bravia-4k-gb",
-        "sony-kd-43x8200e"
+        "sony-kd-43x8200e",
+        "sony-kd-55xf7596"
       ],
       "notes": [
         "DVB-T tuning prompt",
@@ -27341,7 +27643,8 @@
     "com.sony.dtv.tuningconfirmation_dvbs": {
       "profiles": [],
       "optional_profiles": [
-        "sony-bravia-4k-gb"
+        "sony-bravia-4k-gb",
+        "sony-kd-55xf7596"
       ],
       "notes": [
         "DVB-S tuning prompt"
@@ -27353,11 +27656,60 @@
       ],
       "optional_profiles": [
         "sony-bravia-4k-gb",
-        "sony-kd-43x8200e"
+        "sony-kd-43x8200e",
+        "sony-kd-55xf7596"
       ],
       "notes": [
         "Recorded Title List tile",
         "Live TV title list provider"
+      ]
+    },
+    "com.sony.dtv.sonyselect.overlay": {
+      "profiles": [
+        "sony-kd-49x8000g-hk",
+        "sony-kd-55xe8596",
+        "sony-kd-55xf7596",
+        "sony-kd-55xf8096",
+        "sony-kdl-43w800d",
+        "sony-kdl-43w950d",
+        "sony-xbr-55x805g-br"
+      ],
+      "optional_profiles": [
+        "sony-bravia-4k-gb",
+        "sony-kd-43x8200e"
+      ],
+      "notes": [
+        "Sony Select's overlay",
+        "Sony Select store overlay",
+        "its launcher overlay"
+      ]
+    },
+    "com.sony.dtv.dialservice": {
+      "profiles": [
+        "sony-xbr-x805g-sa"
+      ],
+      "optional_profiles": [
+        "sony-bravia-4k-gb-us"
+      ],
+      "notes": [
+        "DIAL: phone apps \"cast\" YouTube/Netflix to the TV"
+      ]
+    },
+    "com.sony.dtv.smarthomesettings": {
+      "profiles": [
+        "sony-kd-55xf7596",
+        "sony-kd-55xf8096",
+        "sony-xbr-65x900f"
+      ],
+      "optional_profiles": [
+        "sony-bravia-4k-gb-us",
+        "sony-kd-55xe8596",
+        "sony-xbr-55x805g-br"
+      ],
+      "notes": [
+        "\"Works with Alexa\" setup (see the note above)",
+        "\"Works with Alexa\" setup (Amazon login, runs at boot)",
+        "\"Works with Alexa\" setup (already off)"
       ]
     },
     "com.sonyericsson.idd.agent": {
@@ -27953,6 +28305,81 @@
         "ActionLogCollector / ApplicationLogCollector"
       ]
     },
+    "com.sony.dtv.systemupdate": {
+      "profiles": [],
+      "optional_profiles": [
+        "sony-bravia-4k-ur3",
+        "sony-kd-43x8000g",
+        "sony-kd-43x8200e",
+        "sony-kd-49x8000g-hk",
+        "sony-kd-55x8000c",
+        "sony-kd-55x80j",
+        "sony-kd-55xf7596",
+        "sony-xbr-55x805g-br"
+      ],
+      "notes": [
+        "firmware update checks; better left on (the set stays on its S63 build",
+        "Sony system firmware updater",
+        "Sony firmware updater"
+      ]
+    },
+    "com.sony.dtv.oadservice": {
+      "profiles": [],
+      "optional_profiles": [
+        "sony-bravia-4k-ur3"
+      ],
+      "notes": [
+        "with these off). com.sony.dtv.update was kept"
+      ]
+    },
+    "com.sony.dtv.recapp": {
+      "profiles": [
+        "sony-bravia-ae1"
+      ],
+      "optional_profiles": [
+        "sony-bravia-4k-ur3",
+        "sony-xr-65a80j"
+      ],
+      "notes": [
+        "recorded-title list: REC LIST then has no app to open and the TV app",
+        "records Live TV to a USB drive",
+        "\"Recorded Title List\" tile; recservice stays (also a DLNA receiver)"
+      ]
+    },
+    "com.vewd.core.integration.dia": {
+      "profiles": [
+        "sony-bravia-4k-vh2",
+        "sony-bravia-4k-vh21",
+        "sony-bravia-4k-vh21-tw",
+        "sony-kd-43x80l",
+        "sony-kd-65x82l",
+        "sony-kd-65x9300d",
+        "sony-kdl-43w950d",
+        "sony-xbr-55x805g-br",
+        "sony-xbr-x805g-sa"
+      ],
+      "optional_profiles": [
+        "sony-bravia-4k-ur3",
+        "sony-kd-43x8200e",
+        "sony-kd-55xf8096"
+      ],
+      "notes": [
+        "\"Internet Browser\" tile; com.vewd.core.service stays on",
+        "Vewd (Opera TV) app-store integration",
+        "Vewd"
+      ]
+    },
+    "com.youview.poa": {
+      "profiles": [],
+      "optional_profiles": [
+        "sony-bravia-4k-ur3",
+        "sony-bravia-4k-vh1"
+      ],
+      "notes": [
+        "Freeview Play; also takes the remote's Guide and TV keys (README.md).",
+        "KEPT on UK sets: Freeview Play, which hosts BBC iPlayer, ITVX, Channel 4 and 5."
+      ]
+    },
     "tv.samba.ssm.ui": {
       "profiles": [
         "sony-bravia-4k-vh1",
@@ -28052,15 +28479,6 @@
         "BRAVIA CAM gestures (no camera on the X80J)",
         "BRAVIA CAM gestures (no camera on this set)",
         "BRAVIA CAM gestures (no camera attached)"
-      ]
-    },
-    "com.youview.poa": {
-      "profiles": [],
-      "optional_profiles": [
-        "sony-bravia-4k-vh1"
-      ],
-      "notes": [
-        "KEPT on UK sets: Freeview Play, which hosts BBC iPlayer, ITVX, Channel 4 and 5."
       ]
     },
     "com.netflix.partner.ncm": {
@@ -28312,28 +28730,6 @@
       ],
       "notes": []
     },
-    "com.vewd.core.integration.dia": {
-      "profiles": [
-        "sony-bravia-4k-vh2",
-        "sony-bravia-4k-vh21",
-        "sony-bravia-4k-vh21-tw",
-        "sony-kd-43x80l",
-        "sony-kd-65x82l",
-        "sony-kd-65x9300d",
-        "sony-kdl-43w950d",
-        "sony-xbr-55x805g-br",
-        "sony-xbr-x805g-sa"
-      ],
-      "optional_profiles": [
-        "sony-kd-43x8200e",
-        "sony-kd-55xf8096"
-      ],
-      "notes": [
-        "Vewd (Opera TV) app-store integration",
-        "Vewd",
-        "Vewd browser / HbbTV DIA service"
-      ]
-    },
     "com.amazon.music.tv": {
       "profiles": [
         "sony-bravia-4k-vh2"
@@ -28476,18 +28872,6 @@
       ],
       "optional_profiles": [],
       "notes": []
-    },
-    "com.sony.dtv.recapp": {
-      "profiles": [
-        "sony-bravia-ae1"
-      ],
-      "optional_profiles": [
-        "sony-xr-65a80j"
-      ],
-      "notes": [
-        "records Live TV to a USB drive",
-        "\"Recorded Title List\" tile; recservice stays (also a DLNA receiver)"
-      ]
     },
     "com.sony.dtv.calibrationmonitor": {
       "profiles": [
@@ -28703,41 +29087,6 @@
       ],
       "notes": [
         "Action Menu overlay & remote button (TvDotAction.apk)"
-      ]
-    },
-    "com.sony.dtv.systemupdate": {
-      "profiles": [],
-      "optional_profiles": [
-        "sony-kd-43x8000g",
-        "sony-kd-43x8200e",
-        "sony-kd-49x8000g-hk",
-        "sony-kd-55x8000c",
-        "sony-kd-55x80j",
-        "sony-kd-55xf7596",
-        "sony-xbr-55x805g-br"
-      ],
-      "notes": [
-        "Sony system firmware updater",
-        "Sony firmware updater",
-        "OTA firmware update: the one updater worth leaving on"
-      ]
-    },
-    "com.sony.dtv.sonyselect.overlay": {
-      "profiles": [
-        "sony-kd-49x8000g-hk",
-        "sony-kd-55xe8596",
-        "sony-kd-55xf7596",
-        "sony-kd-55xf8096",
-        "sony-kdl-43w800d",
-        "sony-kdl-43w950d",
-        "sony-xbr-55x805g-br"
-      ],
-      "optional_profiles": [
-        "sony-kd-43x8200e"
-      ],
-      "notes": [
-        "Sony Select store overlay",
-        "its launcher overlay"
       ]
     },
     "com.mgtv.tv.intl": {
@@ -29136,22 +29485,6 @@
         "Video Unlimited / PlayStation Video (service discontinued)"
       ]
     },
-    "com.sony.dtv.smarthomesettings": {
-      "profiles": [
-        "sony-kd-55xf7596",
-        "sony-kd-55xf8096",
-        "sony-xbr-65x900f"
-      ],
-      "optional_profiles": [
-        "sony-kd-55xe8596",
-        "sony-xbr-55x805g-br"
-      ],
-      "notes": [
-        "\"Works with Alexa\" setup (Amazon login, runs at boot)",
-        "\"Works with Alexa\" setup (already off)",
-        "\"Works with Alexa\" setup — runs at every boot (ATV3-specific)"
-      ]
-    },
     "com.sony.dtv.b2b.noderuntimeextension.node_12_13_1": {
       "profiles": [
         "sony-kd-65x80j"
@@ -29363,13 +29696,6 @@
         "DIRECTV Ready (RVU client)"
       ]
     },
-    "com.sony.dtv.dialservice": {
-      "profiles": [
-        "sony-xbr-x805g-sa"
-      ],
-      "optional_profiles": [],
-      "notes": []
-    },
     "com.sony.dtv.quicksetup": {
       "profiles": [
         "sony-xbr-x805g-sa"
@@ -29537,6 +29863,61 @@
         "super-general-cvte-t972"
       ],
       "optional_profiles": [],
+      "notes": []
+    },
+    "android.autoinstalls.config.dt.cz.sk.hy44g": {
+      "profiles": [
+        "t-mobile-hy44g"
+      ],
+      "optional_profiles": [],
+      "notes": []
+    },
+    "com.canalplus.canalplus": {
+      "profiles": [],
+      "optional_profiles": [
+        "t-mobile-hy44g"
+      ],
+      "notes": [
+        "Canal+"
+      ]
+    },
+    "com.google.android.apps.restore": {
+      "profiles": [
+        "tanix-tx6s"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "restore from a phone"
+      ]
+    },
+    "com.google.android.configupdater": {
+      "profiles": [
+        "tanix-tx6s"
+      ],
+      "optional_profiles": [],
+      "notes": [
+        "Google config updater"
+      ]
+    },
+    "com.oranth.tvlauncher": {
+      "profiles": [
+        "tanix-tx6s"
+      ],
+      "optional_profiles": [],
+      "notes": []
+    },
+    "com.droidlogic.otaupgrade": {
+      "profiles": [],
+      "optional_profiles": [
+        "tanix-tx6s"
+      ],
+      "notes": []
+    },
+    "org.xbmc.kodi": {
+      "profiles": [],
+      "optional_profiles": [
+        "tanix-tx6s"
+      ],
       "notes": []
     },
     "com.android.location.fused": {
@@ -30020,7 +30401,8 @@
         "tcl-g09-google-tv",
         "tcl-g10-google-tv",
         "tcl-q7c-google-tv",
-        "tcl-qm6k-google-tv"
+        "tcl-qm6k-google-tv",
+        "tcl-t6d"
       ],
       "optional_profiles": [
         "tcl-55a300w",
@@ -30904,15 +31286,6 @@
       ],
       "notes": [
         "+SBT"
-      ]
-    },
-    "com.android.statementservice": {
-      "profiles": [],
-      "optional_profiles": [
-        "tcl-q7c-google-tv"
-      ],
-      "notes": [
-        "Digital Asset Links verification"
       ]
     },
     "com.google.android.overlay.googlewebview": {
