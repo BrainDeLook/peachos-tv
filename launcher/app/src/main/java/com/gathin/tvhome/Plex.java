@@ -57,9 +57,14 @@ final class Plex {
     private List<Item> art = Collections.emptyList();
     private long artTime;
     private String artToken = "";
+    /** Guards art/artTime/artToken for short reads and writes only; network I/O stays outside every lock. */
+    private final Object artLock = new Object();
+    /** Serialises items() refreshes without blocking onDeck() or other readers. */
+    private final Object fetchLock = new Object();
     /** What's On Deck, as last fetched (by items() or refreshOnDeck): read without waiting. */
     private volatile List<Item> onDeck = Collections.emptyList();
     private volatile long onDeckTime;
+    /** Guards onDeck/onDeckTime for short reads and writes only (the one lock both writers use). */
     private final Object deckLock = new Object();
     /** Asks the server for On Deck away from the threads that show and build pictures. */
     private final ExecutorService refresher = Executors.newSingleThreadExecutor(r -> {
@@ -82,28 +87,38 @@ final class Plex {
      * The titles for backdrops: On Deck first (the last watched first), then recently added; empty without
      * a token or server. Worker thread.
      */
-    synchronized List<Item> items() {
+    List<Item> items() {
         String token = settings.plexToken();
         if (token.isEmpty()) return Collections.emptyList();
-        long now = System.currentTimeMillis();
-        if (token.equals(artToken) && now - artTime < ART_MS && !art.isEmpty()) return art;
-        for (int attempt = 0; attempt < 2; attempt++) {
-            String[] server = server(token, attempt > 0);
-            if (server == null) break;
-            try {
-                List<Item> found = fetch(server[0], server[1], "/library/onDeck", true);
-                onDeck = new ArrayList<>(found);
-                onDeckTime = now;
-                found.addAll(fetch(server[0], server[1], "/library/recentlyAdded", false));
-                art = found;
-                artTime = now;
-                artToken = token;
-                return art;
-            } catch (IOException | JSONException | RuntimeException e) {
-                // The cached address may be stale (new IP, server moved): look it up again once.
+        synchronized (fetchLock) {
+            long now = System.currentTimeMillis();
+            synchronized (artLock) {
+                if (token.equals(artToken) && now - artTime < ART_MS && !art.isEmpty()) return art;
+            }
+            for (int attempt = 0; attempt < 2; attempt++) {
+                String[] server = server(token, attempt > 0);
+                if (server == null) break;
+                try {
+                    List<Item> found = fetch(server[0], server[1], "/library/onDeck", true);
+                    synchronized (deckLock) {
+                        onDeck = new ArrayList<>(found);
+                        onDeckTime = now;
+                    }
+                    found.addAll(fetch(server[0], server[1], "/library/recentlyAdded", false));
+                    synchronized (artLock) {
+                        art = found;
+                        artTime = now;
+                        artToken = token;
+                        return art;
+                    }
+                } catch (IOException | JSONException | RuntimeException e) {
+                    // The cached address may be stale (new IP, server moved): look it up again once.
+                }
+            }
+            synchronized (artLock) {
+                return art;   // the last good list, if any
             }
         }
-        return art;   // the last good list, if any
     }
 
     /** What's On Deck as last fetched, at once: the screen never waits on the server. */
@@ -120,18 +135,24 @@ final class Plex {
         if (token.isEmpty() || System.currentTimeMillis() - onDeckTime < ON_DECK_MS) return;
         try {
             refresher.execute(() -> {
+                long now = System.currentTimeMillis();
                 synchronized (deckLock) {
-                    long now = System.currentTimeMillis();
                     if (now - onDeckTime < ON_DECK_MS) return;   // another request just did it
-                    String[] server = server(token, false);
-                    if (server == null) return;
-                    try {
-                        onDeck = fetch(server[0], server[1], "/library/onDeck", true);
-                        onDeckTime = now;
-                    } catch (IOException | JSONException | RuntimeException e) {
+                }
+                String[] server = server(token, false);
+                if (server == null) return;
+                List<Item> found;
+                try {
+                    found = fetch(server[0], server[1], "/library/onDeck", true);
+                } catch (IOException | JSONException | RuntimeException e) {
+                    synchronized (deckLock) {
                         onDeckTime = now;   // offline or moved: the last list for another minute; items() looks again
-                        return;
                     }
+                    return;
+                }
+                synchronized (deckLock) {
+                    onDeck = found;
+                    onDeckTime = System.currentTimeMillis();
                 }
                 done.run();
             });

@@ -45,42 +45,53 @@ final class HdHomeRun {
             "paid programming", "to be announced", "sign off", "off air"));
 
     private final SharedPreferences cache;
-    private List<Show> shows = Collections.emptyList();
-    private long showsTime;
+    private volatile List<Show> shows = Collections.emptyList();
+    private volatile long showsTime;
+    /** Guards shows/showsTime for short reads and writes only; network I/O stays outside every lock. */
+    private final Object showsLock = new Object();
+    /** Serialises refreshes so concurrent callers do not all hit the guide at once. */
+    private final Object fetchLock = new Object();
 
     HdHomeRun(Context context) {
         cache = context.getSharedPreferences("hdhomerun", Context.MODE_PRIVATE);
     }
 
     /** The shows on now across the tuner's channels; empty without a tuner or offline. Worker thread. */
-    synchronized List<Show> onNow() {
+    List<Show> onNow() {
         long now = System.currentTimeMillis();
         if (now - showsTime < GUIDE_MS && !shows.isEmpty()) return shows;
-        try {
-            String auth = deviceAuth();
-            if (auth == null) return shows;
-            JSONArray channels = new JSONArray(Http.getText(GUIDE + Uri.encode(auth), Collections.emptyMap()));
-            long nowS = now / 1000;
-            List<Show> found = new ArrayList<>();
-            Set<String> titles = new HashSet<>();
-            for (int i = 0; i < channels.length(); i++) {
-                JSONArray guide = channels.getJSONObject(i).optJSONArray("Guide");
-                for (int j = 0; guide != null && j < guide.length(); j++) {
-                    JSONObject p = guide.getJSONObject(j);
-                    if (p.optLong("StartTime") > nowS + SOON_S || p.optLong("EndTime") <= nowS) continue;
-                    String title = p.optString("Title").trim(), image = p.optString("ImageURL");
-                    // One per title: the same show often runs on a station's sister channels too.
-                    if (title.isEmpty() || !image.startsWith("https://") || SKIPPED.contains(title.toLowerCase(Locale.ROOT))
-                            || !titles.add(title)) continue;
-                    found.add(new Show(title, image));
-                }
+        synchronized (fetchLock) {
+            synchronized (showsLock) {
+                if (now - showsTime < GUIDE_MS && !shows.isEmpty()) return shows;
             }
-            shows = found;
-            showsTime = now;
-        } catch (IOException | JSONException | RuntimeException e) {
-            // Offline, or the tuner or guide is unreachable: the last list, if any.
+            try {
+                String auth = deviceAuth();
+                if (auth == null) return shows;
+                JSONArray channels = new JSONArray(Http.getText(GUIDE + Uri.encode(auth), Collections.emptyMap()));
+                long nowS = now / 1000;
+                List<Show> found = new ArrayList<>();
+                Set<String> titles = new HashSet<>();
+                for (int i = 0; i < channels.length(); i++) {
+                    JSONArray guide = channels.getJSONObject(i).optJSONArray("Guide");
+                    for (int j = 0; guide != null && j < guide.length(); j++) {
+                        JSONObject p = guide.getJSONObject(j);
+                        if (p.optLong("StartTime") > nowS + SOON_S || p.optLong("EndTime") <= nowS) continue;
+                        String title = p.optString("Title").trim(), image = p.optString("ImageURL");
+                        // One per title: the same show often runs on a station's sister channels too.
+                        if (title.isEmpty() || !image.startsWith("https://") || SKIPPED.contains(title.toLowerCase(Locale.ROOT))
+                                || !titles.add(title)) continue;
+                        found.add(new Show(title, image));
+                    }
+                }
+                synchronized (showsLock) {
+                    shows = found;
+                    showsTime = now;
+                }
+            } catch (IOException | JSONException | RuntimeException e) {
+                // Offline, or the tuner or guide is unreachable: the last list, if any.
+            }
+            return shows;
         }
-        return shows;
     }
 
     /** The tuner's guide token (it changes, so asked for each time), or null without a tuner. */

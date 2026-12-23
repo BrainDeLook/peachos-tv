@@ -297,6 +297,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
     private ConfigRefresh.Request themeRefresh;
     private boolean themeChecked, pendingThemeRebuild, themeRecreationRequested, suppressFirstEntrance;
     private boolean watchingThemeStorage;
+    /** timeReceiver is registered between onStart and onStop; unregister only when it is. */
+    private boolean watchingTime;
     private final Runnable applyPendingTheme = this::applyPendingTheme;
     private final BroadcastReceiver themeStorageMounted = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) { verifyTheme(SystemClock.uptimeMillis()); }
@@ -1109,6 +1111,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
         } else {
             registerReceiver(timeReceiver, timeFilter);
         }
+        watchingTime = true;
         updateClockVisibility();
         tileRefresh.onStart();
     }
@@ -1517,7 +1520,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
         if (metadataBackdrop != null) metadataBackdrop.pause();
         if (topShelf != null) topShelf.pause();
         started = false;
-        unregisterReceiver(timeReceiver);
+        if (watchingTime) {
+            unregisterReceiver(timeReceiver);
+            watchingTime = false;
+        }
         handler.removeCallbacks(clockCheck);
         stopped = true;
         tileRefresh.onStop();
@@ -1571,6 +1577,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
         if (tree.isAlive()) tree.removeOnGlobalFocusChangeListener(glassFocusListener);
         if (themeRefresh != null) themeRefresh.cancel();
         if (watchingThemeStorage) unregisterReceiver(themeStorageMounted);
+        if (watchingTime) { unregisterReceiver(timeReceiver); watchingTime = false; }
         cancelCatalogueLoad();
         if (duck != null) duck.stop();
         catalogueWorker.shutdownNow();
@@ -2566,11 +2573,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
         // at any moment without the reader tripping over it.
         Handler bg = new Handler(statsThread.getLooper());
         statsBg = bg;
+        // Resolve strings on the main thread: the reader runs off it and must not touch the Activity's Resources.
+        final Resources res = getResources();
+        final Locale locale = res.getConfiguration().getLocales().get(0);
         bg.post(new Runnable() {
             @Override
             public void run() {
                 if (statsBg != bg) return;
-                String line = readStatsLine();
+                String line = readStatsLine(res, locale);
                 handler.post(() -> {
                     if (showStats && stats != null && statsBg == bg) stats.setText(line);
                 });
@@ -2598,7 +2608,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
 
     private volatile int lastCpu = -1;
 
-    private String readStatsLine() {
+    private String readStatsLine(Resources res, Locale locale) {
         // Wait for the next regular sample, keeping the previous value across a resume.
         int sample = cpuPercent();
         if (sample >= 0) lastCpu = sample;
@@ -2606,12 +2616,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener, C
         // Android 8 and later hide /proc/stat from apps on many TVs: then the line leaves CPU out rather than
         // showing a dash that never fills in.
         StringBuilder line = new StringBuilder();
-        if (cpu >= 0) line.append(getString(R.string.stats_cpu, cpu));
+        if (cpu >= 0) line.append(res.getString(R.string.stats_cpu, cpu));
         long[] mem = memUsedOfTotalMb();
-        if (mem != null) appendStat(line, getString(R.string.stats_memory, mem[0], mem[1]));
-        String free = formatGb(getResources(), Environment.getDataDirectory().getFreeSpace());
-        if (!free.isEmpty()) appendStat(line, getString(R.string.stats_storage, free));
-        return StatsText.forLocale(line.toString(), getResources().getConfiguration().getLocales().get(0));
+        if (mem != null) appendStat(line, res.getString(R.string.stats_memory, mem[0], mem[1]));
+        String free = formatGb(res, Environment.getDataDirectory().getFreeSpace());
+        if (!free.isEmpty()) appendStat(line, res.getString(R.string.stats_storage, free));
+        return StatsText.forLocale(line.toString(), locale);
     }
 
     // -1: need another sample. -2: this source cannot be read (Android 9 hides /proc/stat from apps).

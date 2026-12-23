@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -156,6 +157,29 @@ class SetupTests(unittest.TestCase):
         self.assertEqual('ok', adb.shell('am', 'broadcast', '--es', 'stock_package', '',
                                         '--es', 'service', 'org.example/.Service$Inner'))
         adb.run.assert_called_once_with('shell', "am broadcast --es stock_package '' --es service 'org.example/.Service$Inner'")
+
+    def test_adb_log_rotates_and_keeps_recent_entries(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / 'adb-log.jsonl'
+            adb = Adb('fixture-adb', log=log)
+            adb.LOG_LIMIT = 200
+            for index in range(12):
+                adb._append_log({'time': str(index), 'args': ('shell', 'getprop'), 'code': 0, 'stdout': 'x' * 100, 'stderr': ''})
+            self.assertLessEqual(log.stat().st_size, 200)
+            self.assertTrue((Path(folder) / 'adb-log.jsonl.1').exists())
+            self.assertFalse((Path(folder) / 'adb-log.jsonl.3').exists())
+            last = json.loads(log.read_text(encoding='utf-8').splitlines()[-1])
+            self.assertEqual('11', last['time'])
+            self.assertIn('"args": ["shell", "getprop"]', log.read_text(encoding='utf-8') + (Path(folder) / 'adb-log.jsonl.1').read_text(encoding='utf-8'))
+
+    def test_installer_version_matches_launcher_version_name(self):
+        gradle = Path(__file__).resolve().parents[2] / 'launcher' / 'app' / 'build.gradle'
+        if not gradle.exists():
+            self.skipTest('launcher build.gradle is not next to the installer')
+        match = re.search(r"versionName\s+'([^']+)'", gradle.read_text(encoding='utf-8'))
+        self.assertIsNotNone(match)
+        from wizard import SETUP_VERSION
+        self.assertEqual(match.group(1), SETUP_VERSION, 'SETUP_VERSION in wizard.py must match launcher versionName')
     def destroy_ui(self, root):
         root.update_idletasks()
         for callback in root.tk.call('after', 'info'):

@@ -1,5 +1,6 @@
 """Host assets and persistent ADB cache, independent of the UI toolkit."""
 import hashlib
+import os
 import shutil
 import sys
 
@@ -17,7 +18,13 @@ def cache_adb(assets, data, adb_name):
             with source.open('rb') as original, destination.open('rb') as cached:
                 if hashlib.file_digest(original, 'sha256').digest() == hashlib.file_digest(cached, 'sha256').digest():
                     continue
-        shutil.copyfile(source, destination)
+        # Copy beside the target first and swap it in: an interrupted copy never leaves a half-written adb.exe.
+        temporary = destination.with_name(f'.{destination.name}.{os.getpid()}.tmp')
+        try:
+            shutil.copyfile(source, temporary)
+            temporary.replace(destination)
+        finally:
+            temporary.unlink(missing_ok=True)
     executable = target / adb_name
     if sys.platform != 'win32':
         executable.chmod(executable.stat().st_mode | 0o100)

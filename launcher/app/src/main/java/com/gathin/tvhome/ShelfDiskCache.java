@@ -13,8 +13,11 @@ import java.util.Comparator;
 final class ShelfDiskCache {
     private static final long MAX_AGE = 3L * 24 * 60 * 60 * 1000;
     private static final int MAX_FILE = 1024 * 1024;
+    /** A prune pass lists, stats and sorts the whole directory: run it once enough new bytes were written. */
+    private static final int PRUNE_SLACK_DIVISOR = 8;
     private final File root;
     private final long limit;
+    private long writtenSincePrune;
     ShelfDiskCache(File root, long limit) { this.root = root; this.limit = limit; }
 
     byte[] get(String url, long now) {
@@ -37,7 +40,11 @@ final class ShelfDiskCache {
             File target = file(url);
             Files.move(temporary.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
             target.setLastModified(now);
-            prune();
+            writtenSincePrune += bytes.length;
+            if (writtenSincePrune >= Math.max(1, limit / PRUNE_SLACK_DIVISOR)) {
+                writtenSincePrune = 0;
+                prune();
+            }
         } catch (IOException ignored) {
             if (temporary != null) temporary.delete();
         }

@@ -127,19 +127,44 @@ def concrete_home(home):
 
 
 class Adb:
+    LOG_LIMIT = 4 * 1024 * 1024
+    LOG_BACKUPS = 2
+
     def __init__(self, executable, serial='', log=None):
         self.executable, self.serial, self.log = str(executable), serial, log
+
+    def _append_log(self, record):
+        if not self.log:
+            return
+        self.log.parent.mkdir(parents=True, exist_ok=True)
+        line = json.dumps(record, ensure_ascii=False) + '\n'
+        try:
+            # Rotate the journal so a long-lived portable install cannot grow it without bound.
+            if self.log.exists() and self.log.stat().st_size + len(line.encode('utf-8')) > self.LOG_LIMIT:
+                for index in range(self.LOG_BACKUPS - 1, 0, -1):
+                    older = self.log.with_name(f'{self.log.name}.{index}')
+                    if older.exists():
+                        newer = self.log.with_name(f'{self.log.name}.{index + 1}')
+                        if newer.exists():
+                            newer.unlink()
+                        older.replace(newer)
+                newest = self.log.with_name(f'{self.log.name}.1')
+                if newest.exists():
+                    newest.unlink()
+                self.log.replace(newest)
+            with self.log.open('a', encoding='utf-8') as stream:
+                stream.write(line)
+        except OSError:
+            pass  # the journal is diagnostic only; never fail an ADB operation because of it
 
     def run(self, *args, target=True, timeout=40, check=True, stdin=None):
         command = [self.executable] + (['-s', self.serial] if target and self.serial else []) + list(args)
         result = subprocess.run(command, input=stdin, capture_output=True, text=True, encoding='utf-8', errors='replace',
                                 timeout=timeout, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         output = result.stdout.strip()
-        if self.log and stdin is None:
-            self.log.parent.mkdir(parents=True, exist_ok=True)
-            with self.log.open('a', encoding='utf-8') as stream:
-                stream.write(json.dumps({'time': datetime.now().isoformat(), 'args': args,
-                                         'code': result.returncode, 'stdout': output, 'stderr': result.stderr}, ensure_ascii=False) + '\n')
+        if stdin is None:
+            self._append_log({'time': datetime.now().isoformat(), 'args': args, 'code': result.returncode,
+                              'stdout': output, 'stderr': result.stderr})
         if not check:
             return (output + '\n' + result.stderr.strip()).strip()
         if result.returncode or re.search(r'(^|\n)(Error:|Security exception:|Failure\b)', output):
