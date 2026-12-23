@@ -19,7 +19,7 @@ from network_discovery import find_tvs
 from core import pair_wifi, diagnostic_report, check_home_after_reboot, packages_reenabled
 from host_runtime import cache_adb
 
-VERSION = '1.5.27'
+VERSION = '1.5.28'
 ASSETS = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else Path(__file__).parent
 DATA = Path(os.environ.get('PEACHOS_SETUP_DATA', str(Path.home() / 'Library' / 'Application Support' / 'PeachOS TV Setup')))
 

@@ -1,5 +1,6 @@
 package com.gathin.tvhome;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -97,6 +98,8 @@ public final class InstallProgressActivity extends Activity {
         if (!display(getIntent())) finish();
     }
 
+    // The flag overload only exists on Android 13+; older releases take the SHELL_PERMISSION-restricted call.
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     @Override
     protected void onStart() {
         super.onStart();

@@ -16,8 +16,8 @@ android {
         ]
         minSdk 26
         targetSdk 34
-        versionCode 153
-        versionName '1.5.27' + providers.gradleProperty('previewSuffix').getOrElse('')
+        versionCode 154
+        versionName '1.5.28' + providers.gradleProperty('previewSuffix').getOrElse('')
     }
 
     buildTypes {

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.28 — 2026-12-23
+
+### Русский
+
+- Фоновые запросы Plex и HDHomeRun к серверу выполняются без удержания общих блокировок: экран и другие читатели не ждут окончания сети, а повторные запросы свежести сведены к одному.
+- Очистка дискового кэша миниатюр запускается по объёму записанных данных (примерно раз в 1/8 лимита), а не после каждой записи. Итоговый лимит кэша тот же.
+- Служба кнопок пульта снимается только если была зарегистрирована, а фоновая строка статистики получает ресурсы и локаль с главного потока.
+- Журнал ADB в Windows-установщике ограничен 4 МБ с двумя резервными копиями; копирование platform-tools атомарное. Добавлены тесты ротации журнала и совпадения версии установщика с версией лаунчера.
+
+### English
+
+- Background Plex and HDHomeRun server requests no longer hold shared locks: the screen and other readers do not wait for the network, and repeated freshness checks collapse into one.
+- Thumbnail disk cache pruning runs after a threshold of written bytes (about 1/8 of the limit) rather than after every write. The effective cache limit is unchanged.
+- The remote-button service is unregistered only when it was registered, and the background stats line receives its resources and locale from the main thread.
+- The ADB journal in the Windows installer is capped at 4 MB with two backups; platform-tools copying is atomic. Added tests for journal rotation and for the installer version matching the launcher version.
+
 ## 1.5.27
 
 ### Русский
